@@ -330,6 +330,23 @@ content:
       - { name: title, label: Page heading, type: string }
       - { name: intro, label: Introduction, type: text }
       - { name: updated, label: Last updated, type: string, description: "Shown under the chart. For example, December 2026." }
+      - name: sections
+        label: Headings and introductions
+        type: object
+        description: The heading and short text at the top of each band of the page.
+        fields:
+          - { name: glance_title, label: "Chart: heading", type: string }
+          - { name: glance_text, label: "Chart: introduction", type: text }
+          - { name: glance_shared, label: "Chart: label for Mapping, Commons Lab and the Festival", type: string }
+          - { name: commons_kicker, label: "Our commons: small heading", type: string }
+          - { name: commons_title, label: "Our commons: heading", type: string }
+          - { name: commons_help, label: "Our commons: heading above ways to help", type: string }
+          - { name: ideas_kicker, label: "Ideas: small heading", type: string }
+          - { name: ideas_title, label: "Ideas: heading", type: string }
+          - { name: ideas_text, label: "Ideas: introduction", type: text }
+          - { name: ideas_help, label: "Ideas: heading above what each idea needs", type: string }
+          - { name: shared_kicker, label: "What holds it together: small heading", type: string }
+          - { name: shared_title, label: "What holds it together: heading", type: string }
       - name: stages
         label: Stages
         type: object
@@ -352,6 +369,7 @@ content:
             fields:
               - { name: label, label: Step, type: string, required: true }
               - { name: text, label: Explanation, type: text }
+          - { name: loop_back, label: Words under the loop, type: string, description: "For example: and round again." }
           - { name: roles_title, label: Seats heading, type: string }
           - name: roles
             label: Seats at the table
@@ -363,7 +381,10 @@ content:
       - name: items
         label: Projects and ideas
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
         description: One section of the page each. Empty Money, Ownership or Decisions boxes show "To be confirmed".
         fields:
           - { name: name, label: Name, type: string, required: true }
@@ -390,7 +411,7 @@ content:
                 - { value: red, label: Red }
                 - { value: grey, label: Grey }
           - { name: status, label: Badge text, type: string }
-          - { name: stage, label: Stage (1 to 6), type: number, description: "1 Idea, 2 Group, 3 Model, 4 Funding, 5 Open, 6 Full commons. Leave empty to keep it out of the chart." }
+          - { name: stage, label: Stage (1 to 6), type: number, options: { min: 1, max: 6 }, description: "1 Idea, 2 Group, 3 Model, 4 Funding, 5 Open, 6 Full commons. Leave empty to keep it out of the chart." }
           - { name: stage_note, label: Stage note, type: string, description: "A few words for the chart, for example: First house being finalised." }
           - { name: hook, label: One-line pitch (optional), type: string }
           - { name: summary, label: Summary, type: text }

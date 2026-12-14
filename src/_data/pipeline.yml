@@ -12,6 +12,24 @@ intro: >-
   you can see how it all fits together and where you might come in.
 updated: December 2026
 
+# Headings and introductions for each band of the page.
+sections:
+  glance_title: At a glance
+  glance_text: How far each commons has got, from first idea to owned by the community for good.
+  glance_shared: Holding it all together
+  commons_kicker: Open or being set up
+  commons_title: Our commons
+  commons_help: How you could help
+  ideas_kicker: Not built yet
+  ideas_title: Ideas looking for people
+  ideas_text: >-
+    Each of these has a start: research, a first meeting, people who know the
+    subject. None of them has enough people yet. If one of them is your thing,
+    this is the moment to join, while it's still being shaped.
+  ideas_help: "What it needs: could this be you?"
+  shared_kicker: Working across all of them
+  shared_title: What holds it together
+
 stages:
   - label: Idea
     text: Someone asks, "could we own and run this together?"
@@ -43,6 +61,7 @@ how:
       text: People use what they prepaid for, at fair prices, with secure access.
     - label: Reinvest
       text: Any surplus lowers prices or helps start the next commons.
+  loop_back: and round again
   roles_title: Four seats at the table
   roles:
     - label: Users

@@ -8,9 +8,10 @@ description: "Where each Stroud commons project and idea is at: what it covers, 
 {#- Content comes from src/_data/pipeline.yml, edited in Pages CMS under "Projects in progress". -#}
 {%- set pl = pipeline %}
 {%- set stages = pl.stages %}
+{%- set sec = pl.sections or {} %}
 
 {#- One project or idea. Empty money, ownership or decisions fields show "To be confirmed". -#}
-{%- macro plItem(p, stages, hl = 3) %}
+{%- macro plItem(p, stages, hl = 3, sec = {}) %}
 {%- set sub = hl + 1 %}
       <article class="pl-item{% if p.colour %} c-{{ p.colour }}{% endif %} g-{{ p.group }}" id="{{ p.id }}" aria-labelledby="{{ p.id }}-title">
         <div class="pl-top">
@@ -98,7 +99,7 @@ description: "Where each Stroud commons project and idea is at: what it covers, 
         <div class="pl-foot">
           <div class="pl-act">
             {%- if p.roles and p.roles.length %}
-            <h{{ sub }} class="kicker">{% if p.group == "commons" or p.group == "shared" %}How you could help{% else %}What it needs: could this be you?{% endif %}</h{{ sub }}>
+            <h{{ sub }} class="kicker">{% if p.group == "commons" or p.group == "shared" %}{{ sec.commons_help or "How you could help" }}{% else %}{{ sec.ideas_help or "What it needs: could this be you?" }}{% endif %}</h{{ sub }}>
             <ul class="pl-roles">
             {%- for r in p.roles %}
               <li>{{ r }}</li>
@@ -162,8 +163,8 @@ description: "Where each Stroud commons project and idea is at: what it covers, 
   <section class="section pl-glance" aria-labelledby="glance-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="glance-title">At a glance</h2>
-        <p>How far each commons has got, from first idea to owned by the community for good. Updated {{ pl.updated }}.</p>
+        <h2 id="glance-title">{{ sec.glance_title or "At a glance" }}</h2>
+        <p>{{ sec.glance_text }}{% if pl.updated %} Updated {{ pl.updated }}.{% endif %}</p>
       </div>
       <div class="pl-chart">
         <div class="pl-chart-head" aria-hidden="true">
@@ -171,16 +172,16 @@ description: "Where each Stroud commons project and idea is at: what it covers, 
           <span class="pl-track">{% for s in stages %}<span>{{ s.label }}</span>{% endfor %}</span>
           <span></span>
         </div>
-        <h3 class="kicker">Our commons</h3>
+        <h3 class="kicker">{{ sec.commons_title or "Our commons" }}</h3>
         <ol>
         {%- for p in pl.items %}{% if p.group == "commons" and p.stage %}{{ chartRow(p, stages) }}{% endif %}{% endfor %}
         </ol>
-        <h3 class="kicker">Ideas looking for people</h3>
+        <h3 class="kicker">{{ sec.ideas_title or "Ideas looking for people" }}</h3>
         <ol>
         {%- for p in pl.items %}{% if p.group == "idea" and p.stage %}{{ chartRow(p, stages) }}{% endif %}{% endfor %}
         </ol>
         <div class="pl-under">
-          <span class="kicker">Holding it all together</span>
+          <span class="kicker">{{ sec.glance_shared or "Holding it all together" }}</span>
           {%- for p in pl.items %}{% if p.group == "map" or p.group == "shared" %}
           <a href="#{{ p.id }}"{% if p.colour %} class="proj c-{{ p.colour }}"{% endif %}>{{ p.name }}</a>
           {%- endif %}{% endfor %}
@@ -206,7 +207,9 @@ description: "Where each Stroud commons project and idea is at: what it covers, 
         <li><b>{{ s.label }}</b><span>{{ s.text }}</span></li>
       {%- endfor %}
       </ol>
-      <p class="pl-loop-back" aria-hidden="true"><span>and round again</span></p>
+      {%- if how.loop_back %}
+      <p class="pl-loop-back" aria-hidden="true"><span>{{ how.loop_back }}</span></p>
+      {%- endif %}
       <h3 class="kicker pl-seats-title">{{ how.roles_title }}</h3>
       <ul class="pl-seats">
       {%- for r in how.roles %}
@@ -219,20 +222,22 @@ description: "Where each Stroud commons project and idea is at: what it covers, 
   <section class="section pl-group" aria-labelledby="commons-title">
     <div class="wrap">
       <div class="section-head stacked">
-        <span class="kicker">Open or being set up</span>
-        <h2 id="commons-title">Our commons</h2>
+        {%- if sec.commons_kicker %}<span class="kicker">{{ sec.commons_kicker }}</span>{% endif %}
+        <h2 id="commons-title">{{ sec.commons_title or "Our commons" }}</h2>
       </div>
-    {%- for p in pl.items %}{% if p.group == "commons" %}{{ plItem(p, stages) }}{% endif %}{% endfor %}
+    {%- for p in pl.items %}{% if p.group == "commons" %}{{ plItem(p, stages, 3, sec) }}{% endif %}{% endfor %}
     </div>
   </section>
 
   <section class="section tint pl-group pl-ideas" id="ideas" aria-labelledby="ideas-title">
     <div class="wrap">
       <div class="section-head">
-        <div class="stack"><span class="kicker">Not built yet</span><h2 id="ideas-title">Ideas looking for people</h2></div>
-        <p>Each of these has a start: research, a first meeting, people who know the subject. None of them has enough people yet. If one of them is your thing, this is the moment to join, while it's still being shaped.</p>
+        <div class="stack">{% if sec.ideas_kicker %}<span class="kicker">{{ sec.ideas_kicker }}</span>{% endif %}<h2 id="ideas-title">{{ sec.ideas_title or "Ideas looking for people" }}</h2></div>
+        {%- if sec.ideas_text %}
+        <p>{{ sec.ideas_text }}</p>
+        {%- endif %}
       </div>
-    {%- for p in pl.items %}{% if p.group == "idea" %}{{ plItem(p, stages) }}{% endif %}{% endfor %}
+    {%- for p in pl.items %}{% if p.group == "idea" %}{{ plItem(p, stages, 3, sec) }}{% endif %}{% endfor %}
 
 {%- set o = pl.others %}
       <div class="pl-others" aria-labelledby="others-title">
@@ -270,17 +275,17 @@ description: "Where each Stroud commons project and idea is at: what it covers, 
 
   <section class="section pl-map" aria-labelledby="mapping-title">
     <div class="wrap">
-    {%- for p in pl.items %}{% if p.group == "map" %}{{ plItem(p, stages, 2) }}{% endif %}{% endfor %}
+    {%- for p in pl.items %}{% if p.group == "map" %}{{ plItem(p, stages, 2, sec) }}{% endif %}{% endfor %}
     </div>
   </section>
 
   <section class="section pl-group" aria-labelledby="shared-title">
     <div class="wrap">
       <div class="section-head stacked">
-        <span class="kicker">Working across all of them</span>
-        <h2 id="shared-title">What holds it together</h2>
+        {%- if sec.shared_kicker %}<span class="kicker">{{ sec.shared_kicker }}</span>{% endif %}
+        <h2 id="shared-title">{{ sec.shared_title or "What holds it together" }}</h2>
       </div>
-    {%- for p in pl.items %}{% if p.group == "shared" %}{{ plItem(p, stages) }}{% endif %}{% endfor %}
+    {%- for p in pl.items %}{% if p.group == "shared" %}{{ plItem(p, stages, 3, sec) }}{% endif %}{% endfor %}
 
 {%- set j = pl.joined %}
       <div class="pl-joined" aria-labelledby="joined-title">
