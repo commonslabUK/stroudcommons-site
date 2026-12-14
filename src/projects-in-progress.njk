@@ -3,7 +3,7 @@ layout: base.njk
 title: Projects in progress
 nav: commons
 permalink: /projects-in-progress.html
-description: "Where each Stroud commons project and idea is at: what it covers, the tools it uses, and how money, ownership and decisions work."
+description: "How far each Stroud commons project and idea has got: what it covers, the tools it uses, and how money, ownership and decisions work."
 ---
 {#- Content comes from src/_data/pipeline.yml, edited in Pages CMS under "Projects in progress". -#}
 {%- set pl = pipeline %}
@@ -131,19 +131,7 @@ description: "Where each Stroud commons project and idea is at: what it covers, 
       </article>
 {%- endmacro %}
 
-{#- A row of the stage chart. -#}
-{%- macro chartRow(p, stages) %}
-{%- set st = p.stage | int %}
-{%- if st >= 1 and st <= stages.length %}
-          <li{% if p.colour %} class="c-{{ p.colour }}"{% endif %}>
-            <a class="pl-name" href="#{{ p.id }}">{{ p.name }}</a>
-            <span class="pl-track" role="img" aria-label="Stage {{ st }} of {{ stages.length }}: {{ stages[st - 1].label }}">
-            {%- for s in stages %}<i class="{% if loop.index <= st %}on{% elif loop.index == st + 1 %}nx{% endif %}"></i>{% endfor -%}
-            </span>
-            <span class="pl-note"><b>{{ stages[st - 1].label }}.</b> {{ p.stage_note }}</span>
-          </li>
-{%- endif %}
-{%- endmacro %}
+{%- from "pl-macros.njk" import chartRow %}
 
   <div class="wrap crumbs"><a href="/#commons">Our commons</a> / Projects in progress</div>
 

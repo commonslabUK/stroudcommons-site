@@ -1,0 +1,14 @@
+{#- A row of the stage chart on the Projects in progress page and the homepage panel.
+    base: where the project sections live ("" on the page itself). -#}
+{%- macro chartRow(p, stages, base = "") %}
+{%- set st = p.stage | int %}
+{%- if st >= 1 and st <= stages.length %}
+          <li{% if p.colour %} class="c-{{ p.colour }}"{% endif %}>
+            <a class="pl-name" href="{{ base }}#{{ p.id }}">{{ p.name }}</a>
+            <span class="pl-track" role="img" aria-label="Stage {{ st }} of {{ stages.length }}: {{ stages[st - 1].label }}">
+            {%- for s in stages %}<i class="{% if loop.index <= st %}on{% elif loop.index == st + 1 %}nx{% endif %}"></i>{% endfor -%}
+            </span>
+            <span class="pl-note"><b>{{ stages[st - 1].label }}<span class="pl-dot">.</span></b>{% if p.stage_note %} <span class="pl-note-more">{{ p.stage_note }}</span>{% endif %}</span>
+          </li>
+{%- endif %}
+{%- endmacro %}

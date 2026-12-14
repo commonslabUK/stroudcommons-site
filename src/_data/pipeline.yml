@@ -4,13 +4,25 @@
 # stage: how far it has got, from 1 to 6 (see stages below). Leave it empty to keep it out of the chart at the top.
 # Any empty money, ownership or decisions field shows "To be confirmed" on the page.
 # to_confirm: things we don't know yet. They show in a dashed box so readers can see what's still open.
-title: Where each commons is at
+title: Commons in the making
 intro: >-
   Some of Stroud's commons are open, some are being set up, and some are
   ideas waiting for people to start them. For each one you'll find what it
   covers, the tools it uses, and how money, ownership and decisions work, so
   you can see how it all fits together and where you might come in.
 updated: December 2026
+
+# The panel on the homepage, under Our commons. Its chart comes from the stages of the projects and ideas below.
+home:
+  kicker: Projects in progress
+  title: Commons in the making
+  text: >-
+    Climbing Commons is open. The others are at different stages, and energy,
+    water, care and food still need people to get them going. For each one
+    you can see what it covers, who will own it, where the money goes and how
+    decisions are made.
+  button: See how each one works
+  ideas_link: Join one of the ideas
 
 # Headings and introductions for each band of the page.
 sections:

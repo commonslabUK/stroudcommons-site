@@ -179,9 +179,6 @@ content:
           - { name: text, label: Description, type: text }
           - { name: link_label, label: Link text, type: string }
           - { name: link, label: Link address, type: string, description: "A web address, or /contact.html?about=housing to open the contact form with a topic picked (topic codes are on the Contact page)." }
-      - name: ideas
-        label: Ideas looking for people
-        type: string
       - name: spotlight
         label: "What's needed now: main ask"
         type: object
@@ -330,6 +327,16 @@ content:
       - { name: title, label: Page heading, type: string }
       - { name: intro, label: Introduction, type: text }
       - { name: updated, label: Last updated, type: string, description: "Shown under the chart. For example, December 2026." }
+      - name: home
+        label: Homepage panel
+        type: object
+        description: The panel under Our commons on the homepage. Its chart comes from each project's stage.
+        fields:
+          - { name: kicker, label: Small heading, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: button, label: Button text, type: string }
+          - { name: ideas_link, label: "Link to the ideas", type: string }
       - name: sections
         label: Headings and introductions
         type: object

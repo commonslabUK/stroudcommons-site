@@ -63,7 +63,6 @@ description: "Stroud Commons: things Stroud owns, runs and keeps together. A cli
     <div class="wrap">
       <div class="section-head stacked">
         <h2 id="commons-title">Our commons</h2>
-        <p>The tools, money and decisions behind each one: <a href="/projects-in-progress.html">where each project is at</a>.</p>
       </div>
 {% set f = home.featured %}
       <div class="feature-project">
@@ -101,13 +100,38 @@ description: "Stroud Commons: things Stroud owns, runs and keeps together. A cli
         </article>
       {%- endfor %}
       </div>
-{% if home.ideas %}
-      <div class="ideas">
-        <b>Ideas looking for people:</b>
-        <span>{{ home.ideas }}</span>
-        <a href="/projects-in-progress.html#ideas">See where each idea is at, and join one</a>
+{%- set plh = pipeline.home %}
+{%- if plh %}
+{%- from "pl-macros.njk" import chartRow %}
+      <div class="pl-teaser">
+        <div class="pl-teaser-text">
+          {%- if plh.kicker %}
+          <span class="kicker">{{ plh.kicker }}</span>
+          {%- endif %}
+          <h3>{{ plh.title or pipeline.title }}</h3>
+          {%- if plh.text %}
+          <p>{{ plh.text }}</p>
+          {%- endif %}
+          <div class="links">
+            <a class="btn" href="/projects-in-progress.html">{{ plh.button or "See how each one works" }}</a>
+            {%- if plh.ideas_link %}
+            <a href="/projects-in-progress.html#ideas">{{ plh.ideas_link }}</a>
+            {%- endif %}
+          </div>
+        </div>
+        <div class="pl-chart is-mini">
+          <h4 class="kicker">{{ pipeline.sections.commons_title or "Our commons" }}</h4>
+          <ol>
+          {%- for p in pipeline.items %}{% if p.group == "commons" and p.stage %}{{ chartRow(p, pipeline.stages, "/projects-in-progress.html") }}{% endif %}{% endfor %}
+          </ol>
+          <h4 class="kicker">{{ pipeline.sections.ideas_title or "Ideas looking for people" }}</h4>
+          <ol>
+          {%- for p in pipeline.items %}{% if p.group == "idea" and p.stage %}{{ chartRow(p, pipeline.stages, "/projects-in-progress.html") }}{% endif %}{% endfor %}
+          </ol>
+          <p class="pl-key">The {{ pipeline.stages.length }} stages: {% for s in pipeline.stages %}{{ s.label }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+        </div>
       </div>
-{% endif %}
+{%- endif %}
     </div>
   </section>
 
