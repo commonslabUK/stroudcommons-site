@@ -1,6 +1,6 @@
 # Stroud Commons website
 
-Prototype of the new stroudcommons.org, live at https://cshimasaki.github.io/stroudcommons-site/. Search engines are asked not to index it. Illustrations, the sample directory entries and some links are placeholders.
+Prototype of the new stroudcommons.org, live at https://commonslabuk.github.io/stroudcommons-site/. Search engines are asked not to index it. Illustrations, the sample directory entries and some links are placeholders.
 
 ## Editing the site (no coding needed)
 
