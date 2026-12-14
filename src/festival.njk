@@ -3,9 +3,22 @@ layout: base.njk
 title: Festival of Commoning
 nav: commons
 permalink: /festival.html
-description: The Festival of Commoning in Stroud, and everyone who has spoken at it since 2024, with links to their work.
+description: The Festival of Commoning in Stroud, and everyone who has spoken or performed at it since 2024, with links to their work.
 ---
 {%- set f = festival %}
+{%- macro personCard(s, yearsLabel) %}
+          <li class="speaker-card" data-years="{{ s.years | join(' ') }}">
+            <div class="sp-text">
+              <h3>{% if s.link %}<a{% if s.link | isExternal %} class="ext"{% endif %} href="{{ s.link }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</h3>
+              {%- if s.organisation %}<span class="sp-org">{{ s.organisation }}</span>{% endif %}
+              {%- if s.blurb %}<p>{{ s.blurb }}</p>{% endif %}
+              <span class="sp-years"><span class="sr-only">{{ yearsLabel }}</span>{{ s.years | join(", ") }}</span>
+            </div>
+            {%- if s.photo %}
+            <img src="{{ s.photo }}" alt="" width="300" height="300" loading="lazy" eleventy:ignore>
+            {%- endif %}
+          </li>
+{%- endmacro %}
   <section class="page-head fest-head" aria-labelledby="page-title">
     <div class="wrap">
       <span class="status c-red">Our commons</span>
@@ -53,24 +66,24 @@ description: The Festival of Commoning in Stroud, and everyone who has spoken at
         {%- endfor %}
         </div>
         <ul class="speakers">
-        {%- for s in f.speakers %}
-          <li class="speaker-card" data-years="{{ s.years | join(' ') }}">
-            <div class="sp-text">
-              <h3>{% if s.link %}<a{% if s.link | isExternal %} class="ext"{% endif %} href="{{ s.link }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</h3>
-              {%- if s.organisation %}<span class="sp-org">{{ s.organisation }}</span>{% endif %}
-              {%- if s.blurb %}<p>{{ s.blurb }}</p>{% endif %}
-              <span class="sp-years"><span class="sr-only">Spoke in </span>{{ s.years | join(", ") }}</span>
-            </div>
-            {%- if s.photo %}
-            <img src="{{ s.photo }}" alt="" width="300" height="300" loading="lazy" eleventy:ignore>
-            {%- endif %}
-          </li>
-        {%- endfor %}
+        {%- for s in f.speakers %}{{ personCard(s, "Spoke in ") }}{% endfor %}
         </ul>
         {%- if f.speakers_note %}
         <p class="note">{{ f.speakers_note }} <a href="/contact.html?about=festival">Send us a message</a>.</p>
         {%- endif %}
       </div>
+
+      {%- if f.performers and f.performers.length %}
+      <div class="page-block wide performers-block" id="performers">
+        <h2>{{ f.performers_title or "Performers" }}</h2>
+        {%- if f.performers_intro %}
+        <p>{{ f.performers_intro }}</p>
+        {%- endif %}
+        <ul class="speakers performers">
+        {%- for s in f.performers %}{{ personCard(s, "Performed in ") }}{% endfor %}
+        </ul>
+      </div>
+      {%- endif %}
 
       {%- set festivalStories = collections.stories | withTopic("festival") %}
       {%- if festivalStories.length %}

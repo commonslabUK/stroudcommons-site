@@ -623,11 +623,24 @@ content:
           collapsible:
             collapsed: true
             summary: "{name}"
-        description: "Everyone who has spoken, in the order shown on the page. Someone who spoke more than once is listed once, with all their years."
+        description: "Everyone who has spoken, in the order shown on the page: the best-known and best-received first. Performers go in their own list below. Someone who spoke more than once is listed once, with all their years."
         fields:
           - { name: name, label: Name, type: string, required: true, description: "A person, or a group if no one person is named." }
           - { name: organisation, label: Organisation or role (optional), type: string }
           - { name: years, label: Years they spoke, type: number, list: true, required: true, description: "Add one entry for each year, for example 2025." }
           - { name: blurb, label: About their work, type: text, description: "One or two sentences." }
           - { name: link, label: Website (optional), type: string, description: "Their own website or their organisation's page." }
+          - { name: photo, label: Photo (optional), type: image, description: "A small square photo, about 300 by 300 pixels. Leave empty for no picture.", options: { path: src/assets/uploads } }
+      - { name: performers_title, label: Performers heading, type: string }
+      - { name: performers_intro, label: Performers introduction, type: text }
+      - name: performers
+        label: Performers (comedy, music and other evening acts)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: organisation, label: What they do, type: string }
+          - { name: years, label: Years performed, type: number, list: true, required: true }
+          - { name: blurb, label: Short description, type: text }
+          - { name: link, label: Link, type: string }
           - { name: photo, label: Photo (optional), type: image, description: "A small square photo, about 300 by 300 pixels. Leave empty for no picture.", options: { path: src/assets/uploads } }

@@ -627,6 +627,11 @@ details.faq .answer { padding-bottom: 1rem; display: grid; gap: 0.6rem; color: v
 .speaker-card p { font-size: 0.94rem; color: var(--muted); line-height: 1.5; margin-top: 0.15rem; }
 .sp-years { font: 650 0.74rem/1.2 var(--sans); letter-spacing: 0.09em; color: var(--red); margin-top: 0.3rem; }
 .speaker-card img { width: 4.75rem; height: 4.75rem; object-fit: cover; border: 1px solid var(--rule); background: var(--sand); }
+.performers-block { background: var(--white); border: 1px solid var(--rule); border-top: 3px solid var(--red); padding: clamp(1.1rem, 2.5vw, 1.6rem) clamp(1.1rem, 3vw, 2rem) 0.4rem; }
+.performers-block > p { color: var(--muted); }
+.performers { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); border-top-width: 1px; }
+.performers .speaker-card h3 { font-size: 1.1rem; }
+.performers .speaker-card img { width: 4rem; height: 4rem; }
 @media (max-width: 760px) {
   .fest-years { grid-template-columns: 1fr; }
 }

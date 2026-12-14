@@ -154,7 +154,7 @@
 
   // 8. Festival page: show the speakers from one year. The year is kept in the address (festival.html#2025) so it can be linked.
   var yearChips = document.querySelectorAll('.year-chip');
-  var speakers = document.querySelectorAll('.speaker-card');
+  var speakers = document.querySelectorAll('#speakers .speaker-card');
   function showYear(year) {
     yearChips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-year') === year ? 'true' : 'false'); });
     speakers.forEach(function (s) {
