@@ -1,0 +1,89 @@
+---
+layout: base.njk
+title: Facts for press and funders
+nav: about
+permalink: /press.html
+description: Stroud Commons in brief, with key figures, logos to download and who to contact.
+---
+{%- set pr = press %}
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <span class="kicker">About</span>
+      <h1 id="page-title">{{ pr.title }}</h1>
+      {%- if pr.intro %}
+      <p class="lede">{{ pr.intro }}</p>
+      {%- endif %}
+    </div>
+  </section>
+
+  <section class="page-body" aria-label="Facts for press and funders">
+    <div class="wrap">
+      <div class="page-block">
+        <h2>{{ pr.summary_title }}</h2>
+        <div class="boilerplate">{{ pr.summary | paragraphs | safe }}</div>
+        {%- if pr.summary_note %}
+        <p class="note">{{ pr.summary_note }}</p>
+        {%- endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers" aria-labelledby="numbers-title">
+    <div class="wrap">
+      <h2 class="kicker numbers-title" id="numbers-title">Stroud Commons in numbers</h2>
+      <ul>
+      {%- for n in home.numbers %}
+        <li><b>{{ n.figure }}</b><span>{{ n.label }}</span></li>
+      {%- endfor %}
+      </ul>
+      <p class="asof">Figures updated {{ home.numbers_updated }}.</p>
+    </div>
+  </section>
+
+  <section class="page-body" aria-label="Key facts, logos and contact">
+    <div class="wrap">
+      <div class="page-block">
+        <h2>{{ pr.facts_title }}</h2>
+        <dl class="facts">
+        {%- for f in pr.facts %}
+          <dt>{{ f.label }}</dt><dd>{{ f.text }}</dd>
+        {%- endfor %}
+          <dt>Our commons</dt>
+          <dd><ul class="plain">
+            <li><b>{{ home.featured.name }}</b> ({{ home.featured.status_label }}). {{ home.featured.text }}</li>
+          {%- for p in home.projects %}
+            <li><b>{{ p.name }}</b> ({{ p.status_label }}). {{ p.text }}</li>
+          {%- endfor %}
+          </ul></dd>
+        </dl>
+      </div>
+
+      <div class="page-block wide">
+        <h2>{{ pr.logos_title }}</h2>
+        {%- if pr.logos_note %}
+        <p>{{ pr.logos_note }}</p>
+        {%- endif %}
+        <ul class="logo-grid">
+        {%- for l in pr.logos %}
+          <li>
+            <span class="swatch{% if l.background == 'dark' %} dark{% endif %}"><img src="{{ l.svg or l.png }}" alt="" width="200" height="200" loading="lazy" eleventy:ignore></span>
+            <b>{{ l.label }}</b>
+            {%- if l.note %}<span class="note">{{ l.note }}</span>{% endif %}
+            <span class="dl">{% if l.svg %}<a href="{{ l.svg }}" download>SVG</a>{% endif %}{% if l.png %}<a href="{{ l.png }}" download>PNG</a>{% endif %}</span>
+          </li>
+        {%- endfor %}
+        </ul>
+      </div>
+
+      <div class="page-block">
+        <h2>{{ pr.contact_title }}</h2>
+        <p>{{ pr.contact_text }}</p>
+        <div class="links">
+          <a class="btn" href="/contact.html?about=press">Send us a message</a>
+          {%- if site.contact_email %}
+          <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>
+          {%- endif %}
+        </div>
+      </div>
+    </div>
+  </section>

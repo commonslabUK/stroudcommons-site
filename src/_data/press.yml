@@ -1,0 +1,60 @@
+# The "Facts for press and funders" page. Edited in Pages CMS under "Press and funders page".
+# The figures come from the homepage's "Stroud Commons in numbers", and the
+# project list from the homepage's "Our commons", so they stay in step.
+title: Facts for press and funders
+intro: >-
+  Who we are and what we do, with figures, logos and who to contact.
+summary_title: Stroud Commons in brief
+summary: >-
+  Stroud Commons is a hub for commons projects in Stroud, Gloucestershire,
+  including climbing, housing, a festival and more. Each commons is owned and
+  run by the people who use it, with a strong asset lock so it can never be
+  sold off for private profit.
+
+
+  The first, Climbing Commons, opened at Brimscombe Mill in May 2026 with
+  solidarity pricing, and is moving into full community ownership. Housing
+  Commons buys homes without taking on debt and lets them at fair rents. Each
+  project is built so other towns can copy it.
+summary_note: You're welcome to use this text as it is.
+facts_title: Key facts
+facts:
+  - label: Where
+    text: Stroud, Gloucestershire
+  - label: What we build
+    text: >-
+      Commons that are democratic, affordable, secure, independent of the
+      conventional finance system, replicable and able to connect with one
+      another.
+  - label: Part of
+    text: >-
+      Growing the Commons, a knowledge commons for the wider commons movement.
+logos_title: Logos
+logos_note: >-
+  Each logo comes as an SVG, which works at any size, and as a 1200-pixel PNG.
+  Please don't stretch, recolour or crop it.
+logos:
+  - label: Full colour
+    note: For light backgrounds.
+    background: light
+    svg: /assets/press/stroud-commons-logo-full-colour.svg
+    png: /assets/press/stroud-commons-logo-full-colour.png
+  - label: For dark backgrounds
+    note: With a pale outline.
+    background: dark
+    svg: /assets/press/stroud-commons-logo-on-dark.svg
+    png: /assets/press/stroud-commons-logo-on-dark.png
+  - label: Black
+    note: For one-colour printing.
+    background: light
+    svg: /assets/press/stroud-commons-logo-black.svg
+    png: /assets/press/stroud-commons-logo-black.png
+  - label: White
+    note: For photos and dark backgrounds.
+    background: dark
+    svg: /assets/press/stroud-commons-logo-white.svg
+    png: /assets/press/stroud-commons-logo-white.png
+contact_title: Contact
+contact_text: >-
+  For interviews, photos or a conversation about funding, email us or send a
+  message and one of the team will reply.

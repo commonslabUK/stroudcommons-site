@@ -16,7 +16,7 @@ proto: This is the template every project page would follow.
         <h1 id="p-title">Climbing Commons</h1>
         <p class="lede">{{ c.lede }}</p>
         <div class="actions">
-          <a class="btn ext" href="{{ c.site_link }}">Book or buy a pass</a>
+          <a class="btn ext" href="{{ c.site_link }}">{{ c.site_label or "Visit climbingcommons.org" }}</a>
           <a href="#support">How to support it</a>
         </div>
       </div>

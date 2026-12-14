@@ -1,0 +1,48 @@
+---
+layout: base.njk
+title: About Stroud Commons
+nav: about
+permalink: /about.html
+description: Who Stroud Commons is, the ideas behind it, and the tools we use to build commons in Stroud.
+---
+{%- set a = about %}
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <span class="kicker">About</span>
+      <h1 id="page-title">{{ a.title }}</h1>
+      {%- if a.intro %}
+      <p class="lede">{{ a.intro }}</p>
+      {%- endif %}
+    </div>
+  </section>
+
+  <section class="page-body" aria-label="About Stroud Commons">
+    <div class="wrap">
+    {%- for s in a.sections %}
+      <div class="page-block"{% if s.anchor %} id="{{ s.anchor }}"{% endif %}>
+        <h2>{{ s.heading }}</h2>
+        {{ s.text | paragraphs | safe }}
+        {%- if s.points and s.points.length %}
+        <ul class="parts">
+        {%- for pt in s.points %}
+          <li><b>{{ pt.label }}</b><span>{{ pt.text }}</span></li>
+        {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- if s.link %}
+        <p><a{% if s.link | isExternal %} class="ext"{% endif %} href="{{ s.link }}">{{ s.link_label or "Read more" }}</a></p>
+        {%- endif %}
+      </div>
+    {%- endfor %}
+      <div class="page-block page-links">
+        <h2 class="kicker">More about us</h2>
+        <ul>
+          <li><a href="/#commons">Our commons</a></li>
+          <li><a href="/projects-in-progress.html">Projects in progress</a></li>
+          <li><a href="/partners.html">Partners and friends</a></li>
+          <li><a href="/press.html">Facts for press and funders</a></li>
+          <li><a href="/contact.html">Send us a message</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>

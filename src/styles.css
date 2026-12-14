@@ -575,3 +575,33 @@ details.faq .answer { padding-bottom: 1rem; display: grid; gap: 0.6rem; color: v
   .is-mini .pl-track { grid-area: track; }
   .is-mini .pl-note { grid-area: note; }
 }
+
+/* About and press pages */
+.gtc-sub { font: 600 clamp(1.2rem, 1.8vw, 1.5rem)/1.15 var(--serif); letter-spacing: -0.01em; color: var(--sand); margin-top: -0.5rem; }
+.page-body .wrap { padding-block: 0 clamp(2.5rem, 5vw, 4rem); display: grid; gap: 0; }
+.page-block { max-width: 46rem; border-top: 1.5px solid var(--ink); padding-block: 1.3rem 2.2rem; display: grid; gap: 0.9rem; align-content: start; }
+.page-block.wide { max-width: none; }
+.page-block h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.page-block h2.kicker { font: 650 0.78rem/1.2 var(--sans); letter-spacing: 0.1em; }
+.page-block .parts li { grid-template-columns: 11rem 1fr; font-size: 1.02rem; }
+.page-block > p, .page-block .boilerplate p { font-size: 1.08rem; }
+.page-block .note { font-size: 0.88rem; color: var(--muted); }
+.page-links ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+.boilerplate { background: var(--white); border-left: 3px solid var(--red); padding: 1rem 1.2rem; display: grid; gap: 0.8rem; }
+.page-body + .numbers .wrap { padding-top: 0; }
+.numbers + .page-body .wrap { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.facts { display: grid; grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr); margin: 0; border-top: 1px solid var(--rule); }
+.facts dt, .facts dd { margin: 0; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+.facts dt { font-weight: 600; padding-right: 1rem; }
+.facts .plain { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+.logo-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1rem; }
+.logo-grid li { border: 1px solid var(--rule); background: var(--white); padding: 0.9rem; display: grid; gap: 0.3rem; align-content: start; }
+.logo-grid .swatch { display: grid; place-items: center; padding: 1rem; background: var(--paper); margin-bottom: 0.4rem; }
+.logo-grid .swatch.dark { background: var(--ink); }
+.logo-grid .swatch img { width: 100%; max-width: 8.5rem; height: auto; }
+.logo-grid .dl { display: flex; gap: 1rem; font-size: 0.95rem; font-weight: 600; margin-top: 0.2rem; }
+@media (max-width: 520px) {
+  .page-block .parts li { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; }
+  .facts dt { border-bottom: 0; padding-bottom: 0; }
+}

@@ -24,14 +24,18 @@ build:
   points:
     - label: Democratic
       text: Run by the people who use it.
-    - label: Less need for money
-      text: Sharing what we have means each of us needs less money to live well.
+    - label: Affordable
+      text: No extraction means less money needed to live well.
     - label: Secure
       text: A strong asset lock means it can never be sold off for private profit.
-    - label: Scalable
-      text: Simple enough for other towns to copy.
-    - label: Ready to federate
-      text: Built to join with other commons, sharing money, skills and what works.
+    - label: Independent
+      text: >-
+        Separate from the finance system, no conventional money to extract, no
+        mortgages required.
+    - label: Replicable
+      text: Playbooks for other towns to launch our models.
+    - label: Federatable
+      text: Everything built to be able to connect with other projects.
 questions:
   title: Questions people ask
   items:
@@ -101,10 +105,10 @@ projects:
     link: "#needed"
   - name: Festival of Commoning
     colour: red
-    status_label: Every October
+    status_label: More events coming
     text: >-
-      Two days of talks, workshops, music and shared meals. The films from all
-      three festivals are free to watch.
+      Talks, workshops, music and shared meals, three festivals so far. The
+      films from all three are free to watch.
     link_label: Festival website
     link: https://www.festivalofcommoning.org/
   - name: Commons Lab

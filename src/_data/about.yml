@@ -1,0 +1,39 @@
+# The About page. Edited in Pages CMS under "About page".
+title: About Stroud Commons
+intro: >-
+  Stroud Commons is a group of Stroud residents who've come together to build
+  the commons economy in Stroud: things the town owns, runs and keeps together,
+  from a climbing wall to homes that stay affordable.
+sections:
+  - heading: Elinor Ostrom
+    text: >-
+      For a long time, economists assumed that anything shared would end up
+      overused and ruined, the so-called tragedy of the commons. Elinor Ostrom
+      showed otherwise. She studied communities around the world that had looked
+      after forests, fisheries, grazing land and water for generations, and found
+      that people can run shared resources well when they make the rules
+      together. In 2009 she became the first woman to win the Nobel Prize in
+      economics.
+    link_label: Read more about Elinor Ostrom
+    link: https://en.wikipedia.org/wiki/Elinor_Ostrom
+  - heading: The Integrated Commons Toolkit
+    anchor: toolkit
+    text: >-
+      Ostrom showed how long-standing commons survive. The Integrated Commons
+      Toolkit (ICT), developed by Commons Lab, is about building new ones that
+      last. Many commons projects struggle because one part of their design is
+      missing, so the toolkit brings three parts together in a single design.
+      These are the new tools we're using to rebuild commons in Stroud.
+    points:
+      - label: Legal and governance
+        text: >-
+          Structures that keep the asset under community control and protect it
+          from being taken over or drifting from its purpose.
+      - label: Social and cultural
+        text: Ways of working that build trust and get members taking part.
+      - label: Economic and financial
+        text: >-
+          Ways to raise money without conventional debt or shareholders, and to
+          keep value circulating locally.
+    link_label: "Read more: Tools for flourishing commons (Growing the Commons)"
+    link: https://growingcommons.substack.com/p/tools-for-flourishing-commons

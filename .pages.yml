@@ -4,7 +4,7 @@
 media:
   input: src/assets
   output: /assets
-  extensions: [jpg, jpeg, png, webp, gif]
+  extensions: [jpg, jpeg, png, webp, gif, svg]
 
 settings:
   content:
@@ -116,7 +116,7 @@ content:
           - name: points
             label: Statements
             type: object
-            list: { min: 0, max: 5 }
+            list: { min: 0, max: 8 }
             fields:
               - { name: label, label: Short statement, type: string, required: true, description: "Two or three words, for example Democratic." }
               - { name: text, label: One line explaining it, type: string }
@@ -260,6 +260,7 @@ content:
       - { name: status_label, label: Badge text, type: string }
       - { name: lede, label: Introduction, type: text }
       - { name: site_link, label: Gym website, type: string }
+      - { name: site_label, label: Main button text, type: string, description: "The red button at the top of the page. It goes to the gym website." }
       - name: numbers
         label: Numbers
         type: object
@@ -317,7 +318,70 @@ content:
     path: src/_data/site.yml
     fields:
       - { name: contact_email, label: Contact email, type: string, description: Shown on the contact page for people who'd rather email. }
+      - { name: footer_text, label: Footer description, type: text, description: The short description under Stroud Commons at the bottom of every page. }
       - { name: prototype_note, label: Note in the prototype banner, type: string }
+
+  - name: about
+    label: About page
+    type: file
+    path: src/_data/about.yml
+    fields:
+      - { name: title, label: Page heading, type: string }
+      - { name: intro, label: Opening paragraph, type: text }
+      - name: sections
+        label: Sections
+        type: object
+        list: { min: 0, max: 10 }
+        fields:
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: anchor, label: Link name (optional), type: string, description: "Lets other pages link straight to this section. The homepage links to toolkit." }
+          - { name: text, label: Text, type: text, description: "Leave a blank line between paragraphs." }
+          - name: points
+            label: List (optional)
+            type: object
+            list: { min: 0, max: 8 }
+            fields:
+              - { name: label, label: Label, type: string, required: true }
+              - { name: text, label: Text, type: string }
+          - { name: link_label, label: Link text (optional), type: string }
+          - { name: link, label: Link address (optional), type: string }
+
+  - name: press
+    label: Press and funders page
+    type: file
+    path: src/_data/press.yml
+    fields:
+      - { name: title, label: Page heading, type: string }
+      - { name: intro, label: Introduction, type: text }
+      - { name: summary_title, label: Summary heading, type: string }
+      - { name: summary, label: Summary, type: text, description: "The paragraph press and funders can copy. Leave a blank line between paragraphs." }
+      - { name: summary_note, label: Note under the summary, type: string }
+      - { name: facts_title, label: Key facts heading, type: string }
+      - name: facts
+        label: Key facts
+        type: object
+        description: "The figures and the list of projects are added automatically from the homepage."
+        list: { min: 0, max: 12 }
+        fields:
+          - { name: label, label: Label, type: string, required: true }
+          - { name: text, label: Fact, type: text }
+      - { name: logos_title, label: Logos heading, type: string }
+      - { name: logos_note, label: Logos note, type: text }
+      - name: logos
+        label: Logos to download
+        type: object
+        list: { min: 0, max: 8 }
+        fields:
+          - { name: label, label: Name, type: string, required: true }
+          - { name: note, label: Note, type: string }
+          - name: background
+            label: Preview background
+            type: select
+            options: { values: [light, dark] }
+          - { name: svg, label: SVG file, type: file, options: { path: src/assets/press } }
+          - { name: png, label: PNG file, type: file, options: { path: src/assets/press } }
+      - { name: contact_title, label: Contact heading, type: string }
+      - { name: contact_text, label: Contact text, type: text }
 
   - name: pipeline
     label: Projects in progress

@@ -9,7 +9,7 @@ Everything editors need is in **Pages CMS**: https://app.pagescms.org. Sign in, 
 - **Articles**: write, edit or unpublish articles. Tick *Draft* to save without publishing.
 - **Homepage**: the headline, picture, questions people ask, "What we're building" statements, numbers, projects and the main "What's needed now" ask.
 - **What's needed**: the smaller asks. Each one disappears from the site after its end date.
-- **Directory**, **Partners and friends**, **Climbing Commons page**, **Contact page**, **Site settings**.
+- **Directory**, **Partners and friends**, **Climbing Commons page**, **About page**, **Press and funders page**, **Contact page**, **Site settings** (including the footer description).
 
 Saving makes a change in this repository, and GitHub rebuilds and republishes the site in about two minutes.
 
