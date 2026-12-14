@@ -605,3 +605,31 @@ details.faq .answer { padding-bottom: 1rem; display: grid; gap: 0.6rem; color: v
   .facts { grid-template-columns: 1fr; }
   .facts dt { border-bottom: 0; padding-bottom: 0; }
 }
+
+/* Festival of Commoning page (src/festival.njk; content in src/_data/festival.yml) */
+.fest-next { background: var(--white); border-left: 3px solid var(--red); padding: 0.85rem 1.1rem; font-size: 0.98rem; }
+.fest-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.4rem; align-items: center; }
+.fest-years { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem clamp(1.5rem, 3vw, 2.5rem); }
+.fest-years li { display: grid; gap: 0.4rem; align-content: start; justify-items: start; }
+.fest-years b { font: 600 clamp(1.8rem, 2.6vw, 2.3rem)/1 var(--serif); letter-spacing: -0.02em; color: var(--red); }
+.fest-years p { font-size: 0.98rem; color: var(--muted); }
+.fest-years a { font-size: 0.95rem; }
+#speakers .filters { margin: 0.3rem 0 0; }
+.year-chip span { font-weight: 500; opacity: 0.7; margin-left: 0.15rem; }
+.speakers { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); column-gap: clamp(1.5rem, 3vw, 2.5rem); border-top: 1.5px solid var(--ink); }
+.speaker-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; align-items: start; padding: 1rem 0 1.2rem; border-bottom: 1px solid var(--rule); }
+.sp-text { display: grid; gap: 0.25rem; align-content: start; }
+.speaker-card h3 { font: 600 1.25rem/1.2 var(--serif); letter-spacing: -0.01em; }
+.speaker-card h3 a { color: var(--ink); text-decoration: none; }
+.speaker-card h3 a:hover { color: var(--red); text-decoration: underline; }
+.speaker-card h3 a.ext::after { color: var(--red); font-size: 0.8em; }
+.sp-org { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+.speaker-card p { font-size: 0.94rem; color: var(--muted); line-height: 1.5; margin-top: 0.15rem; }
+.sp-years { font: 650 0.74rem/1.2 var(--sans); letter-spacing: 0.09em; color: var(--red); margin-top: 0.3rem; }
+.speaker-card img { width: 4.75rem; height: 4.75rem; object-fit: cover; border: 1px solid var(--rule); background: var(--sand); }
+@media (max-width: 760px) {
+  .fest-years { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .speaker-card img { width: 4rem; height: 4rem; }
+}

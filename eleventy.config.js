@@ -85,6 +85,10 @@ export default function (eleventyConfig) {
     return projects.find((p) => String(p.name || "").trim().toLowerCase() === key)?.colour || "";
   });
   eleventyConfig.addFilter("isExternal", (url) => /^https?:/.test(url || ""));
+  // Festival page: every year anyone spoke, in order, and the speakers from one year.
+  const yearsOf = (person) => (person?.years || []).map((y) => String(y).trim()).filter(Boolean);
+  eleventyConfig.addFilter("speakerYears", (people) => [...new Set((people || []).flatMap(yearsOf))].sort());
+  eleventyConfig.addFilter("spokeIn", (people, year) => (people || []).filter((p) => yearsOf(p).includes(String(year))));
   // Plain text from the editor, with a blank line between paragraphs, as HTML paragraphs.
   eleventyConfig.addFilter("paragraphs", (text) => String(text || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
     .map((p) => `<p>${p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`).join("\n        "));

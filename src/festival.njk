@@ -1,0 +1,94 @@
+---
+layout: base.njk
+title: Festival of Commoning
+nav: commons
+permalink: /festival.html
+description: The Festival of Commoning in Stroud, and everyone who has spoken at it since 2024, with links to their work.
+---
+{%- set f = festival %}
+  <section class="page-head fest-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <span class="status c-red">Our commons</span>
+      <h1 id="page-title">{{ f.title }}</h1>
+      {%- if f.intro %}
+      <p class="lede">{{ f.intro }}</p>
+      {%- endif %}
+      {%- if f.next %}
+      <p class="fest-next">{{ f.next }}</p>
+      {%- endif %}
+      <div class="fest-actions">
+        {%- if f.site_link %}<a class="btn ext" href="{{ f.site_link }}">{{ f.site_label or "Festival website" }}</a>{% endif %}
+        {%- if f.videos_link %}<a class="ext" href="{{ f.videos_link }}">{{ f.videos_label or "Watch the films" }}</a>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body" aria-label="About the festival and its speakers">
+    <div class="wrap">
+      {%- if f.festivals and f.festivals.length %}
+      <div class="page-block wide">
+        <h2>{{ f.festivals_title or "The festivals so far" }}</h2>
+        <ol class="fest-years">
+        {%- for y in f.festivals %}
+          <li>
+            <b>{{ y.year }}</b>
+            {%- if y.when %}<span class="kicker">{{ y.when }}</span>{% endif %}
+            <p>{{ y.text }}</p>
+            {%- if y.link %}<a{% if y.link | isExternal %} class="ext"{% endif %} href="{{ y.link }}">{{ y.link_label or "Read more" }}</a>{% endif %}
+          </li>
+        {%- endfor %}
+        </ol>
+      </div>
+      {%- endif %}
+
+      <div class="page-block wide" id="speakers">
+        <h2>{{ f.speakers_title or "Speakers" }}</h2>
+        {%- if f.speakers_intro %}
+        <p>{{ f.speakers_intro }}</p>
+        {%- endif %}
+        <div class="filters" role="group" aria-label="Show speakers by year">
+          <button class="filter year-chip" type="button" data-year="all" aria-pressed="true">All years <span>{{ f.speakers.length }}</span></button>
+        {%- for y in f.speakers | speakerYears %}
+          <button class="filter year-chip" type="button" data-year="{{ y }}" aria-pressed="false">{{ y }} <span>{{ (f.speakers | spokeIn(y)).length }}</span></button>
+        {%- endfor %}
+        </div>
+        <ul class="speakers">
+        {%- for s in f.speakers %}
+          <li class="speaker-card" data-years="{{ s.years | join(' ') }}">
+            <div class="sp-text">
+              <h3>{% if s.link %}<a{% if s.link | isExternal %} class="ext"{% endif %} href="{{ s.link }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</h3>
+              {%- if s.organisation %}<span class="sp-org">{{ s.organisation }}</span>{% endif %}
+              {%- if s.blurb %}<p>{{ s.blurb }}</p>{% endif %}
+              <span class="sp-years"><span class="sr-only">Spoke in </span>{{ s.years | join(", ") }}</span>
+            </div>
+            {%- if s.photo %}
+            <img src="{{ s.photo }}" alt="" width="300" height="300" loading="lazy" eleventy:ignore>
+            {%- endif %}
+          </li>
+        {%- endfor %}
+        </ul>
+        {%- if f.speakers_note %}
+        <p class="note">{{ f.speakers_note }} <a href="/contact.html?about=festival">Send us a message</a>.</p>
+        {%- endif %}
+      </div>
+
+      {%- set festivalStories = collections.stories | withTopic("festival") %}
+      {%- if festivalStories.length %}
+      <div class="page-block wide">
+        <h2>Festival articles</h2>
+        <p>Programmes, reports and reflections from all three festivals. <a href="/stories.html#festival">All festival articles</a></p>
+        {% set items = festivalStories | limit(3) %}{% include "story-cards.njk" %}
+      </div>
+      {%- endif %}
+
+      <div class="page-block page-links">
+        <h2 class="kicker">More about the festival</h2>
+        <ul>
+          {%- if f.site_link %}<li><a class="ext" href="{{ f.site_link }}">{{ f.site_label or "Festival website" }}</a></li>{% endif %}
+          {%- if f.videos_link %}<li><a class="ext" href="{{ f.videos_link }}">{{ f.videos_label or "Watch the films" }}</a></li>{% endif %}
+          <li><a href="/projects-in-progress.html#festival">How the festival works</a></li>
+          <li><a href="/contact.html?about=festival">Contact the festival team</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>

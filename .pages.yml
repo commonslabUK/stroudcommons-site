@@ -589,3 +589,45 @@ content:
             fields:
               - { name: label, label: Short heading, type: string, required: true }
               - { name: text, label: Explanation, type: text }
+
+  - name: festival
+    label: Festival of Commoning page
+    type: file
+    path: src/_data/festival.yml
+    fields:
+      - { name: title, label: Page heading, type: string }
+      - { name: intro, label: Introduction, type: text }
+      - { name: next, label: What's next, type: text, description: "Keep future timing loose: no exact dates until they're fixed." }
+      - { name: site_label, label: Festival website link text, type: string }
+      - { name: site_link, label: Festival website address, type: string }
+      - { name: videos_label, label: Films link text, type: string }
+      - { name: videos_link, label: Films address, type: string }
+      - { name: festivals_title, label: Festivals heading, type: string }
+      - name: festivals
+        label: Festivals so far
+        type: object
+        list: { min: 0, max: 8 }
+        fields:
+          - { name: year, label: Year, type: number, required: true }
+          - { name: when, label: Month and year, type: string, description: "For example, September 2024." }
+          - { name: text, label: One or two lines, type: text }
+          - { name: link_label, label: Link text (optional), type: string }
+          - { name: link, label: Link address (optional), type: string, description: "An article on this site, for example /reports-from-this-years-festival-of-commoning-in-stroud/" }
+      - { name: speakers_title, label: Speakers heading, type: string }
+      - { name: speakers_intro, label: Speakers introduction, type: text }
+      - { name: speakers_note, label: Note under the speakers, type: string, description: "A Send us a message link is added after it." }
+      - name: speakers
+        label: Speakers
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        description: "Everyone who has spoken, in the order shown on the page. Someone who spoke more than once is listed once, with all their years."
+        fields:
+          - { name: name, label: Name, type: string, required: true, description: "A person, or a group if no one person is named." }
+          - { name: organisation, label: Organisation or role (optional), type: string }
+          - { name: years, label: Years they spoke, type: number, list: true, required: true, description: "Add one entry for each year, for example 2025." }
+          - { name: blurb, label: About their work, type: text, description: "One or two sentences." }
+          - { name: link, label: Website (optional), type: string, description: "Their own website or their organisation's page." }
+          - { name: photo, label: Photo (optional), type: image, description: "A small square photo, about 300 by 300 pixels. Leave empty for no picture.", options: { path: src/assets/uploads } }

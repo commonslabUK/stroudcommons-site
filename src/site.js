@@ -151,4 +151,29 @@
         });
     });
   }
+
+  // 8. Festival page: show the speakers from one year. The year is kept in the address (festival.html#2025) so it can be linked.
+  var yearChips = document.querySelectorAll('.year-chip');
+  var speakers = document.querySelectorAll('.speaker-card');
+  function showYear(year) {
+    yearChips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-year') === year ? 'true' : 'false'); });
+    speakers.forEach(function (s) {
+      s.hidden = year !== 'all' && (' ' + s.getAttribute('data-years') + ' ').indexOf(' ' + year + ' ') === -1;
+    });
+  }
+  function yearFromHash() {
+    var y = location.hash.slice(1).replace(/[^0-9]/g, '');
+    return y && document.querySelector('.year-chip[data-year="' + y + '"]') ? y : null;
+  }
+  if (yearChips.length) {
+    yearChips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var year = c.getAttribute('data-year');
+        showYear(year);
+        history.replaceState(null, '', year === 'all' ? location.pathname : '#' + year);
+      });
+    });
+    if (yearFromHash()) showYear(yearFromHash());
+    window.addEventListener('hashchange', function () { if (yearFromHash()) showYear(yearFromHash()); });
+  }
 })();

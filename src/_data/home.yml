@@ -109,8 +109,8 @@ projects:
     text: >-
       Talks, workshops, music and shared meals, three festivals so far. The
       films from all three are free to watch.
-    link_label: Festival website
-    link: https://www.festivalofcommoning.org/
+    link_label: Speakers and films
+    link: /festival.html
   - name: Commons Lab
     colour: grey
     status_label: Research
