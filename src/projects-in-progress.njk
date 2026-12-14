@@ -1,0 +1,295 @@
+---
+layout: base.njk
+title: Projects in progress
+nav: commons
+permalink: /projects-in-progress.html
+description: "Where each Stroud commons project and idea is at: what it covers, the tools it uses, and how money, ownership and decisions work."
+---
+{#- Content comes from src/_data/pipeline.yml, edited in Pages CMS under "Projects in progress". -#}
+{%- set pl = pipeline %}
+{%- set stages = pl.stages %}
+
+{#- One project or idea. Empty money, ownership or decisions fields show "To be confirmed". -#}
+{%- macro plItem(p, stages, hl = 3) %}
+{%- set sub = hl + 1 %}
+      <article class="pl-item{% if p.colour %} c-{{ p.colour }}{% endif %} g-{{ p.group }}" id="{{ p.id }}" aria-labelledby="{{ p.id }}-title">
+        <div class="pl-top">
+          <div class="pl-intro">
+            <span class="status">{{ p.status }}</span>
+            <h{{ hl }} id="{{ p.id }}-title">{{ p.name }}</h{{ hl }}>
+            {%- if p.hook %}
+            <p class="pl-hook">{{ p.hook }}</p>
+            {%- endif %}
+            <p>{{ p.summary }}</p>
+            {%- set st = p.stage | int %}
+            {%- if st >= 1 and st <= stages.length %}
+            <p class="pl-stagechip">Stage {{ st }} of {{ stages.length }}: <b>{{ stages[st - 1].label }}</b>{% if p.stage_note %}. {{ p.stage_note }}{% endif %}</p>
+            {%- endif %}
+            {%- if p.started and p.started.length %}
+            <h{{ sub }} class="kicker">Already started</h{{ sub }}>
+            <ul class="pl-started">
+            {%- for s in p.started %}
+              <li><b>{{ s.when }}</b><span>{{ s.text }}</span></li>
+            {%- endfor %}
+            </ul>
+            {%- endif %}
+          </div>
+          <div class="pl-visual">
+            {%- if p.layers and p.layers.length %}
+            <h{{ sub }} class="kicker">Layers of the map</h{{ sub }}>
+            <ol class="pl-layers">
+            {%- for l in p.layers %}
+              <li style="--i: {{ loop.index0 }}"><b>{{ l.name }}</b><span>{{ l.text }}</span></li>
+            {%- endfor %}
+            </ol>
+            {%- endif %}
+            {%- if p.steps and p.steps.length %}
+            <h{{ sub }} class="kicker">{{ p.steps_title or "Where it's at" }}</h{{ sub }}>
+            <ol class="pl-path">
+            {%- for s in p.steps %}
+              <li class="is-{{ s.state or 'next' }}"><b>{{ s.when }}</b><span>{{ s.what }}</span>{% if s.state == "now" %}<em>Now</em>{% elif s.state == "done" %}<span class="sr-only"> (done)</span>{% else %}<span class="sr-only"> (still to come)</span>{% endif %}</li>
+            {%- endfor %}
+            </ol>
+            {%- endif %}
+            {%- if p.flow and p.flow.length %}
+            <h{{ sub }} class="kicker">{{ p.flow_title or "How it works" }}</h{{ sub }}>
+            <ol class="pl-flow">
+            {%- for f in p.flow %}
+              <li>{{ f }}</li>
+            {%- endfor %}
+            </ol>
+            {%- endif %}
+          </div>
+        </div>
+
+        <div class="pl-cols">
+          {%- if p.scope and p.scope.length %}
+          <div>
+            <h{{ sub }} class="kicker">Scope: what it covers</h{{ sub }}>
+            <ul class="pl-list">
+            {%- for s in p.scope %}
+              <li>{{ s }}</li>
+            {%- endfor %}
+            </ul>
+          </div>
+          {%- endif %}
+          {%- if p.tools and p.tools.length %}
+          <div>
+            <h{{ sub }} class="kicker">Tools it uses</h{{ sub }}>
+            <dl class="pl-tools">
+            {%- for t in p.tools %}
+              <div><dt>{{ t.kind }}</dt><dd>{{ t.text }}</dd></div>
+            {%- endfor %}
+            </dl>
+          </div>
+          {%- endif %}
+          {%- if p.money or p.ownership or p.decisions or p.group == "commons" or p.group == "idea" %}
+          <div>
+            <h{{ sub }} class="kicker">Mechanism: how it works</h{{ sub }}>
+            <dl class="pl-mech">
+              <div><dt>Money</dt><dd>{% if p.money %}{{ p.money }}{% else %}<span class="tbc-inline">To be confirmed</span>{% endif %}</dd></div>
+              <div><dt>Ownership</dt><dd>{% if p.ownership %}{{ p.ownership }}{% else %}<span class="tbc-inline">To be confirmed</span>{% endif %}</dd></div>
+              <div><dt>Decisions</dt><dd>{% if p.decisions %}{{ p.decisions }}{% else %}<span class="tbc-inline">To be confirmed</span>{% endif %}</dd></div>
+            </dl>
+          </div>
+          {%- endif %}
+        </div>
+
+        <div class="pl-foot">
+          <div class="pl-act">
+            {%- if p.roles and p.roles.length %}
+            <h{{ sub }} class="kicker">{% if p.group == "commons" or p.group == "shared" %}How you could help{% else %}What it needs: could this be you?{% endif %}</h{{ sub }}>
+            <ul class="pl-roles">
+            {%- for r in p.roles %}
+              <li>{{ r }}</li>
+            {%- endfor %}
+            </ul>
+            {%- endif %}
+            <div class="links">
+              <a class="btn" href="/contact.html?about={{ p.contact_topic }}">{{ p.contact_label or "Get in touch" }}</a>
+              {%- if p.link %}
+              <a{% if p.link | isExternal %} class="ext"{% endif %} href="{{ p.link }}">{{ p.link_label or "Find out more" }}</a>
+              {%- endif %}
+            </div>
+            {%- if p.reading and p.reading.length %}
+            <p class="pl-read">Read more:
+            {%- for r in p.reading %} <a{% if r.link | isExternal %} class="ext"{% endif %} href="{{ r.link }}">{{ r.label }}</a>{% if not loop.last %} ·{% endif %}{% endfor %}</p>
+            {%- endif %}
+          </div>
+          {%- if p.to_confirm and p.to_confirm.length %}
+          <div class="tbc">
+            <b>Still to confirm</b>
+            <ul>
+            {%- for t in p.to_confirm %}
+              <li>{{ t }}</li>
+            {%- endfor %}
+            </ul>
+          </div>
+          {%- endif %}
+        </div>
+      </article>
+{%- endmacro %}
+
+{#- A row of the stage chart. -#}
+{%- macro chartRow(p, stages) %}
+{%- set st = p.stage | int %}
+{%- if st >= 1 and st <= stages.length %}
+          <li{% if p.colour %} class="c-{{ p.colour }}"{% endif %}>
+            <a class="pl-name" href="#{{ p.id }}">{{ p.name }}</a>
+            <span class="pl-track" role="img" aria-label="Stage {{ st }} of {{ stages.length }}: {{ stages[st - 1].label }}">
+            {%- for s in stages %}<i class="{% if loop.index <= st %}on{% elif loop.index == st + 1 %}nx{% endif %}"></i>{% endfor -%}
+            </span>
+            <span class="pl-note"><b>{{ stages[st - 1].label }}.</b> {{ p.stage_note }}</span>
+          </li>
+{%- endif %}
+{%- endmacro %}
+
+  <div class="wrap crumbs"><a href="/#commons">Our commons</a> / Projects in progress</div>
+
+  <section class="page-head pl-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <span class="kicker">Projects in progress</span>
+      <h1 id="page-title">{{ pl.title }}</h1>
+      <p class="lede">{{ pl.intro }}</p>
+      <nav class="pl-jump" aria-label="Jump to a project">
+      {%- for p in pl.items %}
+        <a href="#{{ p.id }}"{% if p.colour %} class="proj c-{{ p.colour }}"{% endif %}>{{ p.name }}</a>
+      {%- endfor %}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section pl-glance" aria-labelledby="glance-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="glance-title">At a glance</h2>
+        <p>How far each commons has got, from first idea to owned by the community for good. Updated {{ pl.updated }}.</p>
+      </div>
+      <div class="pl-chart">
+        <div class="pl-chart-head" aria-hidden="true">
+          <span></span>
+          <span class="pl-track">{% for s in stages %}<span>{{ s.label }}</span>{% endfor %}</span>
+          <span></span>
+        </div>
+        <h3 class="kicker">Our commons</h3>
+        <ol>
+        {%- for p in pl.items %}{% if p.group == "commons" and p.stage %}{{ chartRow(p, stages) }}{% endif %}{% endfor %}
+        </ol>
+        <h3 class="kicker">Ideas looking for people</h3>
+        <ol>
+        {%- for p in pl.items %}{% if p.group == "idea" and p.stage %}{{ chartRow(p, stages) }}{% endif %}{% endfor %}
+        </ol>
+        <div class="pl-under">
+          <span class="kicker">Holding it all together</span>
+          {%- for p in pl.items %}{% if p.group == "map" or p.group == "shared" %}
+          <a href="#{{ p.id }}"{% if p.colour %} class="proj c-{{ p.colour }}"{% endif %}>{{ p.name }}</a>
+          {%- endif %}{% endfor %}
+        </div>
+      </div>
+      <ol class="pl-stages">
+      {%- for s in stages %}
+        <li><b>{{ loop.index }}. {{ s.label }}</b><span>{{ s.text }}</span></li>
+      {%- endfor %}
+      </ol>
+    </div>
+  </section>
+
+{%- set how = pl.how %}
+  <section class="section tint pl-how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-title">{{ how.title }}</h2>
+        <p>{{ how.text }}</p>
+      </div>
+      <ol class="pl-loop">
+      {%- for s in how.loop %}
+        <li><b>{{ s.label }}</b><span>{{ s.text }}</span></li>
+      {%- endfor %}
+      </ol>
+      <p class="pl-loop-back" aria-hidden="true"><span>and round again</span></p>
+      <h3 class="kicker pl-seats-title">{{ how.roles_title }}</h3>
+      <ul class="pl-seats">
+      {%- for r in how.roles %}
+        <li><b>{{ r.label }}</b><span>{{ r.text }}</span></li>
+      {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section pl-group" aria-labelledby="commons-title">
+    <div class="wrap">
+      <div class="section-head stacked">
+        <span class="kicker">Open or being set up</span>
+        <h2 id="commons-title">Our commons</h2>
+      </div>
+    {%- for p in pl.items %}{% if p.group == "commons" %}{{ plItem(p, stages) }}{% endif %}{% endfor %}
+    </div>
+  </section>
+
+  <section class="section tint pl-group pl-ideas" id="ideas" aria-labelledby="ideas-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="stack"><span class="kicker">Not built yet</span><h2 id="ideas-title">Ideas looking for people</h2></div>
+        <p>Each of these has a start: research, a first meeting, people who know the subject. None of them has enough people yet. If one of them is your thing, this is the moment to join, while it's still being shaped.</p>
+      </div>
+    {%- for p in pl.items %}{% if p.group == "idea" %}{{ plItem(p, stages) }}{% endif %}{% endfor %}
+
+{%- set o = pl.others %}
+      <div class="pl-others" aria-labelledby="others-title">
+        <div class="section-head">
+          <h3 id="others-title">{{ o.title }}</h3>
+          <p>{{ o.text }}</p>
+        </div>
+        <ul>
+        {%- for i in o.items %}
+          <li><b>{{ i.name }}</b><span>{{ i.text }}</span><em>No group yet</em></li>
+        {%- endfor %}
+        </ul>
+        <a class="btn" href="/contact.html?about={{ o.contact_topic }}">{{ o.contact_label }}</a>
+      </div>
+
+{%- set st = pl.start %}
+      <div class="pl-start" aria-labelledby="start-title">
+        <div class="section-head">
+          <h3 id="start-title">{{ st.title }}</h3>
+          <p>{{ st.text }}</p>
+        </div>
+        <ol>
+        {%- for s in st.steps %}
+          <li><b>{{ s.label }}</b><span>{{ s.text }}</span></li>
+        {%- endfor %}
+        </ol>
+        <div class="links">
+        {%- for l in st.links %}
+          <a{% if l.link | isExternal %} class="ext"{% endif %} href="{{ l.link }}">{{ l.label }}</a>
+        {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pl-map" aria-labelledby="mapping-title">
+    <div class="wrap">
+    {%- for p in pl.items %}{% if p.group == "map" %}{{ plItem(p, stages, 2) }}{% endif %}{% endfor %}
+    </div>
+  </section>
+
+  <section class="section pl-group" aria-labelledby="shared-title">
+    <div class="wrap">
+      <div class="section-head stacked">
+        <span class="kicker">Working across all of them</span>
+        <h2 id="shared-title">What holds it together</h2>
+      </div>
+    {%- for p in pl.items %}{% if p.group == "shared" %}{{ plItem(p, stages) }}{% endif %}{% endfor %}
+
+{%- set j = pl.joined %}
+      <div class="pl-joined" aria-labelledby="joined-title">
+        <h3 id="joined-title" class="kicker">{{ j.title }}</h3>
+        <ul>
+        {%- for pt in j.points %}
+          <li><b>{{ pt.label }}</b><span>{{ pt.text }}</span></li>
+        {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>

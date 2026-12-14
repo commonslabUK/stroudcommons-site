@@ -1,0 +1,803 @@
+# The "Projects in progress" page (/projects-in-progress.html). Edited in Pages CMS under "Projects in progress".
+# Each entry is one section of the page. group: commons (our projects), idea (looking for people),
+# map (Mapping Stroud, its own band) or shared (holds it all together).
+# stage: how far it has got, from 1 to 6 (see stages below). Leave it empty to keep it out of the chart at the top.
+# Any empty money, ownership or decisions field shows "To be confirmed" on the page.
+# to_confirm: things we don't know yet. They show in a dashed box so readers can see what's still open.
+title: Where each commons is at
+intro: >-
+  Some of Stroud's commons are open, some are being set up, and some are
+  ideas waiting for people to start them. For each one you'll find what it
+  covers, the tools it uses, and how money, ownership and decisions work, so
+  you can see how it all fits together and where you might come in.
+updated: December 2026
+
+stages:
+  - label: Idea
+    text: Someone asks, "could we own and run this together?"
+  - label: Group
+    text: A few people meet regularly and learn together.
+  - label: Model
+    text: The legal, money and decision-making design is worked out.
+  - label: Funding
+    text: People prepay, invest or give to get it built or bought.
+  - label: Open
+    text: It's running, and people are using it.
+  - label: Full commons
+    text: Owned by its community for good, with a playbook for other towns.
+
+how:
+  title: One way of working, many commons
+  text: >-
+    The same few tools turn up in every project, from homes to climbing to
+    energy. Once you've seen them once, you can picture how any of these
+    commons would work.
+  loop:
+    - label: Prepay
+      text: People pay up front for what they'll use, such as rent, climbing passes or energy. Housing calls these rent vouchers.
+    - label: Build or buy
+      text: The money buys or builds the thing outright. No mortgage, no bank loan, no interest.
+    - label: Lock it in
+      text: It goes into the commons for good. An asset lock means it can never be sold off for private profit.
+    - label: Use it
+      text: People use what they prepaid for, at fair prices, with secure access.
+    - label: Reinvest
+      text: Any surplus lowers prices or helps start the next commons.
+  roles_title: Four seats at the table
+  roles:
+    - label: Users
+      text: Tenants, climbers, energy users. Full members with a say.
+    - label: Investors
+      text: Buy vouchers or prepay. Their return is capped and comes from the commons working, not from owning it.
+    - label: Stewards
+      text: Paid to run it and keep it in good repair.
+    - label: Custodians
+      text: Trusted outsiders with a veto, so the commons can't be sold off or bent out of shape.
+
+items:
+  # ---------------------------------------------------------------- Our commons
+  - id: climbing
+    group: commons
+    name: Climbing Commons
+    colour: green
+    status: Open since May 2026
+    stage: 5
+    stage_note: Full commons next, in 2027.
+    summary: >-
+      A bouldering gym at Brimscombe Mill, priced so anyone can climb. It
+      opened before it was fully a commons. Next, ownership and decisions move
+      to the community.
+    scope:
+      - An indoor bouldering wall at Brimscombe Mill, with training boards.
+      - Day passes, memberships and solidarity prices, so people who can pay a little more help those who can't.
+      - Weekly sessions for schools, Cubs and Scouts, SEND groups and youth charities, plus kids' coaching and adult beginners' courses.
+      - A playbook so other towns can set up their own climbing commons.
+    tools:
+      - kind: Legal
+        text: A non-profit company limited by guarantee runs the gym. A community association is planned to own the wall and equipment.
+      - kind: Governance
+        text: Planned groups for users, stewards and, if needed, investors, plus an outside custodian group with a veto.
+      - kind: Finance
+        text: Crowdfunding of about £17,000, mostly passes bought in advance. £8,000 from UnLtd's Movement for Change programme, supported by Sport England.
+      - kind: Safety
+        text: Registered with the Association of British Climbing Walls, with a community-run operating model that insurers accept.
+      - kind: Playbook
+        text: A toolkit of research, policies and the operating model, so others can follow it step by step. climbingcommons.org can host other towns' climbing commons.
+    money: >-
+      Climbers paid for passes up front to help build the wall. Memberships and
+      day passes now bring in a steady £6–7k a month, which pays four
+      part-time staff. Any surplus goes back into the gym, not to
+      shareholders.
+    ownership: >-
+      The plan is for a community association to own the wall and kit, with an
+      asset lock, while the non-profit company runs sessions. If the company
+      ever failed, the assets would stay in community hands.
+    decisions: >-
+      A core group runs it now. Under the full commons model, users, stewards
+      and any investors each have a say, and an outside custodian can veto
+      anything that breaks commons principles.
+    flow_title: How the money moves
+    flow:
+      - Climbers prepay passes and crowdfund
+      - The wall is built at Brimscombe Mill
+      - Passes and memberships pay staff and running costs
+      - Surplus keeps prices low
+      - The playbook goes to other towns
+    steps:
+      - when: "2024"
+        what: Survey of 600+ people shows demand for a local, affordable wall.
+        state: done
+      - when: "2025"
+        what: Crowdfunding, then building the wall.
+        state: done
+      - when: May 2026
+        what: Opens, with volunteers running sessions.
+        state: done
+      - when: Autumn 2026
+        what: First paid staff. Coaching starts.
+        state: now
+      - when: "2027"
+        what: Ownership and decisions move to a full commons model.
+        state: next
+    roles:
+      - Climb and join
+      - Tell a school or youth group
+      - Help another town start one
+    contact_topic: climbing
+    contact_label: Talk to the climbing team
+    link: /climbing.html
+    link_label: About Climbing Commons
+    reading:
+      - label: "Affordable climbing as a commons: an interview"
+        link: /affordable-climbing-as-a-commons-chik-shimasaki-of-climbing-commons/
+    to_confirm:
+      - The legal form of the community association that will own the wall and equipment.
+      - When in 2027 the move to full commons governance happens.
+
+  - id: housing
+    group: commons
+    name: Housing Commons
+    colour: ochre
+    status: Launching
+    stage: 4
+    stage_note: First house being finalised. Raising for a second.
+    summary: >-
+      Homes bought without debt, let at fair rents and never sold on. Tenants
+      are members, so a tenancy is secure and can pass to their children.
+    scope:
+      - Good-quality, well-insulated homes at affordable rents, with secure tenancies.
+      - Starting with a three-bedroom terraced house in Stroud, put into the commons by its owners.
+      - Up to about 100 homes per group. After that, new groups form so each neighbourhood can have its own.
+      - A toolkit so any town can set up a housing commons.
+    tools:
+      - kind: Legal
+        text: A partnership agreement between the member groups. The stewards' group is likely to be a company limited by guarantee. A tenancy agreement adapted from the standard assured shorthold tenancy.
+      - kind: Governance
+        text: "Four member groups: tenants, investors, stewards and custodians. Custodians hold a veto so homes are never sold out of the commons."
+      - kind: Finance
+        text: Rent vouchers, also called use-credit obligations. They're counted in square metres of local rented housing, not pounds, and there are never more than 25 years' worth in circulation for any house.
+      - kind: Playbook
+        text: The tenant selection process is written up for a housing commons toolkit.
+      - kind: Tech
+        text: A marketplace app where investors sell vouchers and tenants buy them (planned).
+    money: >-
+      Investors buy rent vouchers, and the cash buys homes outright, so there's
+      no mortgage. Tenants pay rent in cash or in vouchers bought at a small
+      discount. The group resells the vouchers tenants hand back, which pays
+      for repairs and for rent rebates after two years as a member.
+    ownership: >-
+      The homes belong to the commons for good, not to individuals, companies
+      or the council. Owners who put a house in receive 25 years' worth of rent
+      vouchers for it.
+    decisions: >-
+      Tenants, investors and stewards are all full members and take part in
+      decisions. Groups in different neighbourhoods and towns are linked
+      sociocratically, through circles that each send people to the next.
+    flow_title: How the money moves
+    flow:
+      - Investors buy rent vouchers, from £500
+      - The cash buys a home outright
+      - Tenants pay rent in cash or vouchers
+      - Returned vouchers are resold
+      - That pays for upkeep and rent rebates
+    steps:
+      - when: "2023"
+        what: Owners pledge the first house.
+        state: done
+      - when: "2024"
+        what: Draft partnership agreement, tenancy agreement and steward's role.
+        state: done
+      - when: Early 2025
+        what: Tenants chosen for the first house, from 42 applications.
+        state: done
+      - when: Now
+        what: The first house is being finalised.
+        state: now
+      - when: Next
+        what: A prospectus and rent vouchers for a second house.
+        state: next
+    roles:
+      - Invest in rent vouchers
+      - Join the tenants' waiting list
+      - Become a paid steward
+      - Put your house into the commons
+    contact_topic: housing
+    contact_label: Ask about housing
+    link: /contact.html?about=invest
+    link_label: Register interest in investing
+    reading:
+      - label: "Stroud Housing Commons: the plan in full"
+        link: /stroud-housing-commons-latest-news-jun-2024/
+      - label: Why we're putting our house into the commons
+        link: /were-putting-our-house-into-the-commons-follow-our-progress/
+    to_confirm:
+      - Whether the first tenants have moved in, and what "being finalised" still involves.
+      - When the prospectus for the second house will be ready.
+
+  - id: tiny-house
+    group: commons
+    name: Tiny House Commons
+    colour: blue
+    status: Forming
+    stage: 2
+    stage_note: Group forming. Looking for seed funding.
+    summary: >-
+      Moveable homes for trainee growers on local farms, and a workshop where
+      tradespeople teach young people to build them.
+    scope:
+      - Moveable tiny houses for trainee growers, placed on local farms and growing land.
+      - A community workshop where retired and working builders, plumbers and electricians teach young people to build homes they could live in.
+      - Lower housing costs, so growers can make a living from the land. This links it to the land commons.
+    tools:
+      - kind: Finance
+        text: Looking for seed funding from funders of community-led housing, land-based work or skills training.
+      - kind: Skills
+        text: Retired and working tradespeople passing on their trades.
+    money: >-
+      Until it has seed funding, the project runs on a few volunteers' spare
+      time.
+    ownership: ""
+    decisions: ""
+    flow_title: How it would come together
+    flow:
+      - Seed funding and donated skills
+      - A workshop where tradespeople teach young people
+      - Young people build moveable homes
+      - Homes go to trainee growers on local farms
+    steps:
+      - when: Now
+        what: A few volunteers forming the group and looking for seed funding.
+        state: now
+      - when: Next
+        what: Set up the community workshop.
+        state: next
+      - when: Later
+        what: The first homes on local farms.
+        state: next
+    roles:
+      - Pass on a trade
+      - Suggest a funder
+    contact_topic: tiny-house
+    contact_label: Contact the tiny house team
+    link: /contact.html?about=funding
+    link_label: Suggest a funder
+    to_confirm:
+      - Who will own the homes and the workshop, and how they'll stay in the commons.
+      - Its legal structure and how decisions will be made.
+      - Where the workshop will be, and which farms the first homes go to.
+
+  # ---------------------------------------------------------------- Ideas looking for people
+  - id: energy
+    group: idea
+    name: Energy commons
+    status: Looking for people
+    stage: 2
+    stage_note: A model has been proposed. A feasibility group is forming.
+    hook: Energy made, shared and saved in Stroud, and owned by the people who use it.
+    summary: >-
+      The aim is for Stroud to run on 100% community-owned renewable energy,
+      in a way other towns can copy. Warm homes first, then local solar,
+      storage and heat, with the savings shared among the people taking part.
+    started:
+      - when: "2024"
+        text: University of Essex researchers ran the Stroud Community Energy and Commoning Survey and studied how people here feel about energy projects.
+      - when: "2025"
+        text: Stroud became the lead UK site in a Europe-wide university group planning demonstration projects in four countries, with a bid led by the University of Essex.
+      - when: October 2026
+        text: Marcus Saul of IslandPower presented "Stroud Power", a proposal for a local "natural grid", at a seminar at The Exchange in Stroud. People there offered to join a working group to test it.
+    scope:
+      - Warm, healthy homes first. Whole streets insulated, then the right-sized heating.
+      - Electricity, heat and transport planned as one system, starting from a single street or substation.
+      - Local generation and storage, such as solar, batteries and heat, plus smart charging for electric cars.
+      - Local jobs, with installers and operators trained here.
+      - Designed so that no one needs savings to benefit, including tenants and households on low incomes.
+    tools:
+      - kind: Finance
+        text: Prepay at a discount. People and local organisations pay for future energy up front and are paid back in energy, not cash plus interest. This is the same idea as housing's rent vouchers, and IslandPower first came up with it.
+      - kind: Finance
+        text: Energy as a service. A specialist pays for, owns and maintains the kit, and the community pays for results, such as warmth and reliable power.
+      - kind: Governance
+        text: "A four-partner agreement, which IslandPower calls NonDominium: the community, the investor, the operator and a custodian. No partner can dominate."
+      - kind: Tech
+        text: An open energy ledger that records the energy used and the savings made, so every saving is checked before anyone is paid.
+      - kind: Legal
+        text: A development alliance first, then an operating company.
+    money: >-
+      People and local organisations prepay for energy at a discount. An
+      "energy treasury" holds the money in trust and uses it to build
+      insulation, solar, heat and storage, without an interest-bearing loan.
+      Prepayments are paid back as energy. Investors get a capped,
+      time-limited return, paid only from savings the ledger has checked.
+    ownership: >-
+      No one owns the system outright, so no one can strip it. It's held in
+      common under a four-partner agreement, and whatever is left once
+      investors are repaid stays with the community.
+    decisions: >-
+      Energy users, the investor, the operator and a custodian decide together,
+      by consensus. The custodian protects the purpose.
+    flow_title: How the money could move
+    flow:
+      - People and local organisations prepay for energy at a discount
+      - An energy treasury holds it in trust
+      - It pays for insulation, solar, heat and storage
+      - Prepayments are paid back in energy
+      - Savings are checked in an open ledger and shared
+    steps_title: The proposed path, with a check at each step
+    steps:
+      - when: Step 1
+        what: Map what Stroud needs, what it has, and what holds it back.
+        state: now
+      - when: Step 2
+        what: Choose a pilot street or substation.
+        state: next
+      - when: Step 3
+        what: Test it technically, legally, financially and with the community.
+        state: next
+      - when: Step 4
+        what: Approvals, funding and buying the kit.
+        state: next
+      - when: Step 5
+        what: Build it, measure it, share the savings.
+        state: next
+    roles:
+      - Local energy or building data
+      - A site or building to host it
+      - Heating or retrofit know-how
+      - Legal or commercial review
+      - Project management
+      - Funding knowledge
+      - Links to your street or group
+    contact_topic: energy
+    contact_label: Join the energy group
+    reading:
+      - label: Beginnings of an energy commons for Stroud
+        link: /beginnings-of-an-energy-commons-for-stroud/
+      - label: News from the commons movement, February 2025 (energy section)
+        link: /feb-2025-news-from-the-commons-movement-in-stroud-liverpool/
+    to_confirm:
+      - What happened to the 2025 bid led by the University of Essex.
+      - Who is convening the Stroud Power working group, and when it next meets.
+      - How the Stroud Power proposal fits with Stroud Commons' own energy group.
+
+  - id: water
+    group: idea
+    name: Water commons
+    status: Looking for people
+    stage: 2
+    stage_note: A first meeting and a basic roadmap.
+    hook: Cleaner rivers and lower bills, with sewage turned into compost by reed and willow beds the community owns.
+    summary: >-
+      Stroud's sewers overflow far more often than they did at privatisation.
+      Natural treatment with reed beds and willow beds can be around 90%
+      cheaper than hard-engineered systems, and it makes compost. A water
+      commons would let the community own and run it.
+    started:
+      - when: "2023"
+        text: Stroud Commons talked with water engineer Julian Jones of Water21 about building a water commons, in a two-part interview.
+      - when: 30 years
+        text: Water21 has designed reed and willow beds locally for decades. One near Stroud has run for 30 years with no pollution.
+      - when: "2025"
+        text: After a first meeting of local people, a basic roadmap was written.
+    scope:
+      - Natural sewage treatment with reed beds and willow beds, owned by the community.
+      - Land for that infrastructure, through Stroud Land Commons or local landowners.
+      - Links to flood prevention, compost for farming, small-scale hydro and food.
+      - Teaching materials for the public and for organisations.
+    tools:
+      - kind: Finance
+        text: Future-use vouchers for clean water and sewage removal, the same idea as housing's rent vouchers.
+      - kind: Expertise
+        text: Water21 can do the whole design process for a community.
+      - kind: Regulation
+        text: Talks with Ofwat, the water companies, the council and the Environment Agency are on the roadmap.
+    money: >-
+      The plan is for local people and businesses to prepay for future water
+      and sewage services with future-use vouchers. The money would build the
+      natural systems, without debt.
+    ownership: >-
+      Land and natural sewage systems owned by the community, working with
+      Stroud Land Commons or local landowners.
+    decisions: ""
+    flow_title: How the money could move
+    flow:
+      - People and businesses prepay for water and sewage services
+      - Land is found with the land commons or landowners
+      - Reed and willow beds are built
+      - Cleaner rivers, compost and lower bills
+    steps_title: The roadmap
+    steps:
+      - when: Step 1
+        what: Ask local people, businesses and groups what they need.
+        state: now
+      - when: Step 2
+        what: Talk with Ofwat, the water companies, the council and the Environment Agency.
+        state: next
+      - when: Step 3
+        what: Build the tools for community investment and ownership.
+        state: next
+      - when: Step 4
+        what: Find sites and consult.
+        state: next
+      - when: Step 5
+        what: Design and build natural systems.
+        state: next
+    roles:
+      - Care about Stroud's rivers
+      - Land that could host a reed bed
+      - Engineering or ecology skills
+      - Run a needs survey
+      - Know water regulation
+    contact_topic: water
+    contact_label: Join the water group
+    reading:
+      - label: Building a water commons for Stroud, part 1
+        link: /building-a-water-commons-for-stroud-part-1/
+      - label: Part 2
+        link: /building-a-water-commons-for-stroud-part-2/
+    to_confirm:
+      - Who is in the water group now, and when it meets.
+      - What has happened on the roadmap since early 2025.
+      - How decisions would be made in a water commons.
+
+  - id: care
+    group: idea
+    name: Care commons
+    status: Looking for people
+    stage: 2
+    stage_note: A small group meeting monthly.
+    hook: Care run by the people who give it, the people who receive it, and their families.
+    summary: >-
+      A care commons would bring carers, the people they care for and their
+      families together as members. The group is starting with what's safe and
+      legal, and learning from people already caring in Stroud.
+    started:
+      - when: "2025"
+        text: A small group interested in a care commons began meeting monthly.
+      - when: "2025"
+        text: The group has been talking with the Equal Care Co-op, whose model in Hebden Bridge makes carers, people receiving care and their families all full members.
+      - when: Planned
+        text: A public event at the Trinity Rooms to bring together people already working in care, in the widest sense.
+    scope:
+      - Care in the widest sense, not only formal care services.
+      - Regulated care is probably too much to start with, because of the work and complexity involved.
+      - Meeting and learning from people involved in care in Stroud.
+    tools:
+      - kind: Governance
+        text: Membership for carers, people receiving care and their families, as in the Equal Care Co-op's model.
+      - kind: Model
+        text: Still to be designed, with the commons tools used by the other projects.
+    money: ""
+    ownership: ""
+    decisions: >-
+      The group is looking at a model where carers, people receiving care and
+      their families are all full members with a say.
+    flow_title: How it could come together
+    flow:
+      - Meet people already caring in Stroud
+      - Learn from the Equal Care Co-op
+      - Design a model that's safe and legal
+      - Start small, before any regulated care
+    steps:
+      - when: Started
+        what: A small group meets monthly.
+        state: done
+      - when: Now
+        what: Learning from the Equal Care Co-op and from local carers.
+        state: now
+      - when: Next
+        what: A public event to celebrate local care and join the dots.
+        state: next
+      - when: Then
+        what: Design a care commons for Stroud.
+        state: next
+    roles:
+      - Carers, paid or unpaid
+      - People who receive care, and their families
+      - Know care rules and safeguarding
+      - Host or help run the public event
+    contact_topic: care
+    contact_label: Join the care group
+    reading:
+      - label: News from the commons movement, February 2025 (care section)
+        link: /feb-2025-news-from-the-commons-movement-in-stroud-liverpool/
+    to_confirm:
+      - Whether the public event at the Trinity Rooms has happened, or its date.
+      - How a care commons would be paid for and who would own what.
+      - Whether the group still meets monthly, and how to join it.
+
+  - id: food-land
+    group: idea
+    name: Food and land commons
+    status: Looking for people
+    stage: 3
+    stage_note: Model drafted. Building demand for local food.
+    hook: Land taken off the market for good, so local growers can afford to farm it and local people can eat what they grow.
+    summary: >-
+      Stroud Land Commons wants to bring land in and around Stroud into the
+      commons for good, rent it to local food producers, and make a working
+      model other places can copy. The hard part is that small growers earn
+      too little, so it's also building bigger, steadier markets for local
+      food.
+    started:
+      - when: January 2024
+        text: Growers and food distributors met at the Trinity Rooms to plan how to sell more local food, share kit and labour, and find more land.
+      - when: "2024"
+        text: Michelle Grant wrote a report on land commons and agroecology. About 20 local groups that own, or want to own, land and community buildings came together to support each other.
+      - when: "2025"
+        text: With the Open Food Network, the group proposed a pilot for local growers to supply school meals, starting with up to 13 schools.
+    scope:
+      - Land for growing, held in the commons and rented to local food producers.
+      - Markets for local food, through an online food hub and contracts with schools and other public buyers.
+      - Cheap places to live on growing land, such as tiny houses or caravans.
+      - Sharing equipment, labour and know-how between growers.
+    tools:
+      - kind: Finance
+        text: Use-credit obligations, the same idea as housing's rent vouchers, to buy land without debt. Growers pay rent.
+      - kind: Tech
+        text: Open Food Network software, used by over 120 food hubs. The Stroudco Food Hub, running since 2012, is paused but ready to restart.
+      - kind: Research
+        text: Michelle Grant's report on land commons and agroecology, and a draft land commons calculator for working out costs and returns.
+      - kind: Governance
+        text: Community agreements and peer governance, still to be developed.
+    money: >-
+      Investors buy use-credit obligations, and the money buys land, which is
+      rented to local growers. The sticking point is that supermarkets squeeze
+      growers' prices, so rents that give investors a return are hard to pay.
+      Bigger, steadier markets, such as food hubs and school meals, are how it
+      becomes viable.
+    ownership: Land held in the commons and taken off the market for good.
+    decisions: ""
+    flow_title: How the money could move
+    flow:
+      - Investors buy use-credit obligations
+      - The money buys land
+      - Land is rented to local growers
+      - Food hubs and schools buy their food
+      - Growers can pay the rent, and investors are repaid
+    steps:
+      - when: Done
+        what: A group and a network of about 20 local land and building groups.
+        state: done
+      - when: Done
+        what: A draft model and a report on land commons.
+        state: done
+      - when: Now
+        what: Building demand through food hubs and school meals.
+        state: now
+      - when: Next
+        what: The first land bought into the commons.
+        state: next
+    roles:
+      - Grow or farm
+      - Own land you'd sell or lease
+      - Buy food for a school, kitchen or business
+      - Invest
+      - Volunteer with a food hub
+    contact_topic: food-land
+    contact_label: Join the food and land group
+    reading:
+      - label: How a land commons can support agroecology
+        link: /how-a-new-land-commons-movement-can-support-agroecology/
+      - label: Making local food viable with procurement hubs
+        link: /making-local-food-production-and-land-commons-more-viable-with-procurement-hubs/
+    to_confirm:
+      - Where the school meals pilot with the county council has got to.
+      - Whether the Stroudco Food Hub has restarted.
+      - How decisions would be made, and whether a first piece of land is in view.
+
+  # ---------------------------------------------------------------- Mapping Stroud, then what holds it together
+  - id: mapping
+    group: map
+    name: Mapping Stroud
+    status: Looking for people
+    hook: A detailed, shared map of what Stroud has, what it needs and who's already working on it, so every commons knows where to start.
+    summary: >-
+      Each project so far has begun with its own survey: 600 climbers, energy
+      research, a water needs questionnaire, a gathering of land groups. One
+      shared map would show the gaps and the links between them, and help us
+      do things in the right order.
+    layers:
+      - name: Land and buildings
+        text: Who owns what, what's at risk, and what might come up for sale.
+      - name: Energy
+        text: What we use and what we have, street by street and substation by substation.
+      - name: Water
+        text: Sewage overflows, flood risk, and sites that could host reed beds.
+      - name: Food
+        text: Growers, food hubs, school kitchens and other buyers.
+      - name: Care and community
+        text: Hubs, halls, care networks and the people who run them.
+      - name: People and skills
+        text: Who's doing what, and where help is needed.
+    started:
+      - when: Now
+        text: The Around Stroud directory on our homepage lists groups across the district.
+      - when: "2024"
+        text: The land group mapped what about 20 local land and building groups can do, who they know, and what they need.
+      - when: "2024"
+        text: University of Essex researchers surveyed how Stroud uses energy and how people feel about energy projects.
+      - when: "2026"
+        text: The Stroud Power proposal makes mapping need, assets and limits its first step. Commons Lab is building research tools to find out what communities need.
+    scope:
+      - A shared picture to plan from, built up layer by layer.
+      - A map of the commons in Stroud, so visitors can see what's needed and join in where they fit. This is part of the starter pack planned for new commons groups.
+    tools:
+      - kind: Research
+        text: Surveys and interviews, and Commons Lab's research tools.
+      - kind: Data
+        text: An energy ledger of what's used and what's available, as proposed by Stroud Power.
+      - kind: Directory
+        text: Around Stroud, the directory on our homepage.
+    money: ""
+    ownership: ""
+    decisions: ""
+    roles:
+      - Maps and data (GIS)
+      - Research and surveys
+      - Know your street, village or valley
+      - Data from the council, schools, surgeries or businesses
+    contact_topic: mapping
+    contact_label: Help map Stroud
+    to_confirm:
+      - Who leads the mapping, and which tool it will use.
+      - How personal and business data will be kept safe, and how much of the map is public.
+      - How it will be paid for.
+
+  - id: commons-lab
+    group: shared
+    name: Commons Lab
+    colour: grey
+    status: Research
+    summary: >-
+      Research, toolkits and playbooks that help commons start, grow and trade
+      with one another, in Stroud and beyond.
+    scope:
+      - Models for housing, food, energy, water and care.
+      - Pilots with partner communities, including Stroud Housing Commons, Climbing Commons and Local Loop Merseyside, a network where businesses trade with each other on credit.
+      - Training people who help communities set up commons.
+    tools:
+      - kind: Legal
+        text: A non-profit company limited by guarantee, set up in 2026 and based in Chalford. It has no shareholders, and any surplus is reinvested.
+      - kind: Toolkit
+        text: "The Integrated Commons Toolkit, with three parts: legal and governance, social and cultural, and economic and financial."
+      - kind: Method
+        text: Design a model for a sector, test it with communities, write it into a playbook, improve it, then help others use it.
+      - kind: Research
+        text: Early drafts on keeping digital commons alive and on how local projects can trade with one another.
+    money: ""
+    ownership: A non-profit company limited by guarantee, with no shareholders. Any surplus is reinvested.
+    decisions: The plan is to move to a more participatory model over time.
+    flow_title: How a playbook gets made
+    flow:
+      - Design a model for one sector
+      - Test it with a community
+      - Write it into a playbook
+      - Improve it
+      - Share it with other towns
+    steps:
+      - when: "2025"
+        what: Commons Lab presented at the Festival of Commoning.
+        state: done
+      - when: "2026"
+        what: Set up as a non-profit company.
+        state: done
+      - when: Now
+        what: Working with housing, climbing and Liverpool partners. Sharing early research drafts.
+        state: now
+    roles:
+      - Comment on research drafts
+      - Bring your community to a pilot
+    contact_topic: commons-lab
+    contact_label: Contact Commons Lab
+    link: https://www.commonslab.org.uk/our-approach
+    link_label: Commons Lab's approach
+    to_confirm:
+      - How Commons Lab is funded.
+
+  - id: festival
+    group: shared
+    name: Festival of Commoning
+    colour: red
+    status: Three festivals so far
+    summary: >-
+      Two days of talks, workshops, music and shared meals, and smaller events
+      through the year. It's where people meet the commons, and each other,
+      for the first time.
+    scope:
+      - "Head: stories of commoning from across the UK and further afield."
+      - "Heart: workshops and time to meet people and learn skills together."
+      - "Hands: visits to commoning projects around Stroud."
+      - Films from all three festivals, free to watch.
+    tools:
+      - kind: Organisation
+        text: Run by a group of volunteers who live locally.
+      - kind: Finance
+        text: Tickets, about a third of them free or reduced-price, plus donations and fundraisers such as a ceilidh.
+    money: >-
+      Tickets and donations pay for it. 34% of tickets in 2026 were free or
+      reduced-price. Donations also pay for smaller gatherings through the
+      year, so it doesn't rely on a few exhausted volunteers.
+    ownership: ""
+    decisions: Organised by a group of local volunteers.
+    steps:
+      - when: Sep 2024
+        what: The first Festival of Commoning in Stroud.
+        state: done
+      - when: Sep 2025
+        what: The second festival.
+        state: done
+      - when: Oct 2026
+        what: The third festival, with 240 people.
+        state: done
+      - when: Now
+        what: Smaller events through the year.
+        state: now
+      - when: "2028"
+        what: The next festival.
+        state: next
+    roles:
+      - Volunteer at an event
+      - Donate
+    contact_topic: festival
+    contact_label: Contact the festival team
+    link: https://www.festivalofcommoning.org/
+    link_label: Festival website
+    to_confirm:
+      - The festival's legal structure and who owns it.
+
+others:
+  title: Other parts of life still to be commoned
+  text: >-
+    These have no group yet. Four people is enough to start one, and we'll
+    help you find the others.
+  items:
+    - name: Health
+      text: Services and support run with, and for, the people who use them.
+    - name: Education
+      text: Learning that the community shapes and keeps.
+    - name: Money and mutual credit
+      text: Local businesses trading on shared credit instead of bank loans, as Local Loop Merseyside is doing in Liverpool.
+    - name: Community spaces
+      text: Pubs, halls and meeting places kept in community hands.
+    - name: Broadband
+      text: Connections the town owns, instead of renting from far away.
+    - name: Shops
+      text: Everyday shops that stay open because their customers own them.
+  contact_label: Start one with us
+  contact_topic: new-commons
+
+start:
+  title: How a new commons gets going
+  text: >-
+    This is the path Stroud's groups have followed, and the one other towns
+    are using now. You don't need to know it all before you start.
+  steps:
+    - label: Find your people
+      text: A core group of four to ten, meeting regularly to get to know each other and learn about the commons. In Stroud we take turns to host.
+    - label: Sketch the model
+      text: A simple outline of how your commons would work, with rough costs and returns.
+    - label: Ask the experts
+      text: Gather your group's questions and put them to commons and sector specialists.
+    - label: Design it together
+      text: Co-design sessions to settle the organisation, the money, and who the users, investors, stewards and custodians are.
+    - label: Raise the money
+      text: A prospectus for investors, and vouchers or prepayment from the people who'll use it.
+    - label: Open, then share
+      text: Run it, learn from it, and write a playbook so the next town can do it faster.
+  links:
+    - label: Growing the Commons knowledge base
+      link: https://knowledge.growingthecommons.org/
+    - label: "Why commons? (Commons Lab)"
+      link: https://www.commonslab.org.uk/why-commons
+
+joined:
+  title: How it all joins up
+  points:
+    - label: Same tools everywhere
+      text: Prepaying, the four seats at the table and the asset lock work in every sector, so each commons makes the next one easier.
+    - label: Trading with each other
+      text: The Credit Commons Protocol lets commons trade with one another with no centre. In time, people could pay rent or energy bills, and get paid, across commons.
+    - label: Linked decisions
+      text: Groups link sociocratically, from neighbourhood to town, county and country. Each local group keeps its independence.
+    - label: Other towns
+      text: Six other communities are studying how Climbing Commons works, and groups in Wales, Bath and further afield have asked how to start their own.

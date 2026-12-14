@@ -15,6 +15,20 @@ topics:
     label: Suggesting a funder
   - key: new-commons
     label: Starting a new commons
+  - key: energy
+    label: Energy commons
+  - key: water
+    label: Water commons
+  - key: care
+    label: Care commons
+  - key: food-land
+    label: Food and land commons
+  - key: mapping
+    label: Mapping Stroud
+  - key: festival
+    label: Festival of Commoning
+  - key: commons-lab
+    label: Commons Lab research
   - key: climbing
     label: Starting a climbing commons
   - key: directory
