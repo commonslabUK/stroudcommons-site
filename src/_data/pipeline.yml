@@ -617,7 +617,7 @@ items:
       their families are all full members with a say.
     steps:
       - when: Started
-        what: A small group meets monthly.
+        what: Formative group
         state: done
       - when: Now
         what: Learning from the Equal Care Co-op and from local carers.
