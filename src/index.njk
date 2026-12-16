@@ -226,7 +226,7 @@ description: "Stroud Commons: things Stroud owns, runs and keeps together. A cli
         {%- endfor %}
         </ul>
         <p class="empty" id="dir-empty" hidden>No matches. Try another word, or browse the council's list below.</p>
-        <p class="dir-foot">Sample entries for the prototype. We'll confirm details with each organisation. You can also browse <a class="ext" href="https://www.stroud.gov.uk/community-and-living/community-groups/">Stroud District Council's list of community groups</a>.</p>
+        <p class="dir-foot">You can also browse <a class="ext" href="https://www.stroud.gov.uk/community-and-living/community-groups/">Stroud District Council's list of community groups</a>.</p>
       </div>
     </div>
   </section>
@@ -239,7 +239,7 @@ description: "Stroud Commons: things Stroud owns, runs and keeps together. A cli
         <h2 id="join-title">Sign up for new articles</h2>
         <p class="muted" style="margin-top:0.8rem">Around once a month. Unsubscribe any time.</p>
       </div>
-      <form data-stub novalidate>
+      <form data-stub data-email="{{ site.contact_email }}" novalidate>
         <label for="email">Your email address</label>
         <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
         <button class="btn" type="submit">Sign up</button>

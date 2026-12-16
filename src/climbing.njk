@@ -4,7 +4,6 @@ title: Climbing Commons
 nav: commons
 permalink: /climbing.html
 description: "Climbing Commons: a community bouldering gym at Brimscombe Mill, Stroud, moving into community ownership."
-proto: This is the template every project page would follow.
 ---
 {%- set c = climbing %}
   <div class="wrap crumbs"><a href="/#commons">Our commons</a> / Climbing Commons</div>
@@ -38,10 +37,6 @@ proto: This is the template every project page would follow.
   <div class="wrap">
   {%- if c.photo %}
     <figure class="p-photo"><img src="{{ c.photo }}" alt="{{ c.photo_alt }}"></figure>
-  {%- else %}
-    <div class="photo-slot" role="img" aria-label="Placeholder for a photo of climbers at Brimscombe Mill">
-      <div><b>Photo: a busy session at the wall</b>Real photos of local climbers go here. We'd use the gym's own pictures, with permission.</div>
-    </div>
   {%- endif %}
   </div>
 

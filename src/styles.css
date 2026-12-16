@@ -1,4 +1,4 @@
-/* Stroud Commons prototype stylesheet
+/* Stroud Commons stylesheet
    Layout: printed-broadsheet bands on paper. Ink rules divide sections; one sand band per page for the main ask.
    Look follows the GPT homepage mock-up (paper, ink, Stroud red, serif headlines), refined. */
 :root {
@@ -42,10 +42,6 @@ p { max-width: 62ch; }
 .skip { position: absolute; top: -6rem; left: 1rem; background: var(--white); padding: 0.8rem 1rem; z-index: 5; }
 .skip:focus { top: 0.5rem; }
 
-/* Prototype strip */
-.proto { background: var(--ink); color: var(--sand); font-size: 0.85rem; }
-.proto .wrap { padding-block: 0.45rem; display: flex; gap: 0.4rem 1rem; flex-wrap: wrap; justify-content: space-between; }
-.proto b { font-weight: 650; color: var(--white); }
 
 /* Header */
 .head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1rem; flex-wrap: wrap; border-bottom: 1.5px solid var(--ink); }
@@ -222,8 +218,6 @@ details.faq .answer { padding-bottom: 1rem; display: grid; gap: 0.6rem; color: v
 .p-hero .lede { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; max-width: 40ch; }
 .p-hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-top: 0.4rem; }
 .p-logo { background: var(--white); border: 1px solid var(--rule); padding: 1rem; justify-self: end; width: min(100%, 15rem); }
-.photo-slot { aspect-ratio: 16 / 7; width: 100%; background: repeating-linear-gradient(135deg, var(--sand) 0 14px, #ECE0C8 14px 28px); border: 1px solid var(--rule); display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 0.9rem; padding: 1rem; }
-.photo-slot b { display: block; font: 600 1.25rem/1.2 var(--serif); color: var(--ink); margin-bottom: 0.25rem; }
 .p-photo img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border: 1px solid var(--rule); }
 .prose { display: grid; gap: 1rem; }
 .prose p { font-size: 1.06rem; }

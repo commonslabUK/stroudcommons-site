@@ -1,4 +1,4 @@
-/* Stroud Commons prototype behaviour: expiring asks, ask filters, directory search, newsletter stub. */
+/* Stroud Commons site behaviour: expiring asks, ask filters, directory search, sign-up forms, menus. */
 (function () {
   var today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -101,12 +101,13 @@
     }
   }
 
-  // 6. Newsletter form: not connected in the prototype.
+  // 6. Article sign-up forms: not yet connected to the mailing list, so point people to the email address.
   document.querySelectorAll('form[data-stub]').forEach(function (form) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var msg = form.querySelector('.form-msg');
-      if (msg) msg.textContent = 'Prototype only: nothing was sent. The live site will connect this to the article emails.';
+      var email = form.getAttribute('data-email');
+      if (msg) msg.textContent = 'Sign-ups open soon.' + (email ? ' To join the list now, email ' + email + '.' : '');
     });
   });
 

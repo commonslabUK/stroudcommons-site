@@ -269,7 +269,7 @@ content:
           - { name: figure, label: Number, type: string }
           - { name: label, label: What it counts, type: string }
       - { name: numbers_updated, label: Numbers last updated, type: string }
-      - { name: photo, label: Photo, type: image, description: "Leave empty to show the photo placeholder.", options: { path: src/assets/uploads } }
+      - { name: photo, label: Photo, type: image, description: "The wide photo below the figures. Leave empty for no photo.", options: { path: src/assets/uploads } }
       - { name: photo_alt, label: Photo description, type: string }
       - { name: why_title, label: "'Why it exists' heading", type: string }
       - { name: why_text, label: "'Why it exists' text", type: text, description: Leave a blank line between paragraphs. }
@@ -328,7 +328,6 @@ content:
           - { name: note, label: One line about it, type: string }
           - { name: link, label: Link address, type: string, required: true, description: "For a page on this site, start with a slash, for example /climbing.html." }
       - { name: footer_text, label: Footer description, type: text, description: The short description under Stroud Commons at the bottom of every page. }
-      - { name: prototype_note, label: Note in the prototype banner, type: string }
 
   - name: about
     label: About page
