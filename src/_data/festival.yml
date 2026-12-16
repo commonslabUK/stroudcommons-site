@@ -1,18 +1,15 @@
-# The Festival of Commoning page (/festival.html). Edited in Pages CMS as "Festival of Commoning page".
-# Keep future timing vague: smaller events through the year, then the next festival, planned for 2028.
 title: Festival of Commoning
 intro: >-
   Two days of talks, workshops, field trips, music and shared meals in Stroud,
   for people building commons and anyone curious about them. There have been
   three festivals so far, and the films of the talks are free to watch.
 next: >-
-  What's next: smaller events through the year, then another festival,
-  planned for 2028.
-site_link: https://www.festivalofcommoning.org/
+  What's next: smaller events through the year, then another festival, planned
+  for 2028.
 site_label: Festival website
+site_link: https://www.festivalofcommoning.org/
+videos_label: Watch the recordings
 videos_link: https://www.youtube.com/@FestivalofCommoning/videos
-videos_label: Watch the films
-
 festivals_title: Three festivals so far
 festivals:
   - year: 2024
@@ -25,31 +22,30 @@ festivals:
   - year: 2025
     when: September 2025
     text: >-
-      Much bigger: about 200 people, two tracks of sessions at Lansdown Hall
-      and the Centre for Science and Arts, and a comedy night.
+      Much bigger: about 200 people, two tracks of sessions at Lansdown Hall and
+      the Centre for Science and Arts, and a comedy night.
     link_label: Reports from the festival
     link: /reports-from-this-years-festival-of-commoning-in-stroud/
   - year: 2026
     when: October 2026
     text: >-
       Common Ground: Healing Divides. Talks, workshops and field trips across
-      eight venues, from the Heavens Valley to the Climbing Commons, with
-      about 240 people.
+      eight venues, from the Heavens Valley to the Climbing Commons, with about
+      240 people.
     link_label: The programme
     link: /programme-released-festival-of-commoning-stroud-october-2nd-3rd-2026/
-
 speakers_title: Everyone who has spoken
 speakers_intro: >-
   Speakers and the groups that hosted sessions at all three festivals, with a
   link to their work. Pick a year to see who spoke then.
 speakers_note: >-
-  Spoke at the festival and not listed here, or something out of date? Let us know.
-
-# The page lists speakers in this order: the best-known and best-received first.
+  Spoke at the festival and not listed here, or something out of date? Let us
+  know.
 speakers:
   - name: Carne Ross
     organisation: Independent Diplomat
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Former British diplomat who resigned over the Iraq war and founded
       Independent Diplomat, a non-profit that supports movements for
@@ -58,7 +54,8 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-carne-ross.jpg
   - name: Pam Warhurst
     organisation: Incredible Edible
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Incredible Edible began in Todmorden in 2007 by growing food in public
       places, and has spread to hundreds of towns. Talked about it and the
@@ -67,7 +64,8 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-pam-warhurst.jpg
   - name: Adam Greenfield
     organisation: Author of Lifehouse
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Author of Lifehouse, which draws on the Black Panther survival programmes,
       Occupy Sandy and Greece's solidarity networks to show how mutual care and
@@ -76,7 +74,8 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-adam-greenfield.jpg
   - name: Indy Johar
     organisation: Dark Matter Labs
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Co-founder of Dark Matter Labs, which designs the finance, contracts and
       governance for new civic assets. Founding director of Open Systems Lab,
@@ -85,16 +84,18 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-indy-johar.jpg
   - name: Immy Kaur
     organisation: Civic Square
-    years: [2024]
+    years:
+      - 2024
     blurb: >-
-      Told the story from Impact Hub Birmingham to Civic Square, which works
-      on a neighbourhood climate transition designed, owned and run by the
-      people who live there.
+      Told the story from Impact Hub Birmingham to Civic Square, which works on
+      a neighbourhood climate transition designed, owned and run by the people
+      who live there.
     link: https://civicsquare.cc/
     photo: /assets/festival/immy-kaur.jpg
   - name: Jess Steele
     organisation: Hastings Commons
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Chief executive of Hastings Commons, which since 2014 has brought over
       8,500 square metres of buildings in central Hastings into custodian
@@ -103,17 +104,18 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-jess-steele.jpg
   - name: Andy Goldring
     organisation: Permaculture Association
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
-      Chief executive of the Permaculture Association and a permaculture
-      teacher and designer in Leeds. Asked whether permaculture and commoning
-      together could help communities adapt to the climate and ecological
-      emergencies.
+      Chief executive of the Permaculture Association and a permaculture teacher
+      and designer in Leeds. Asked whether permaculture and commoning together
+      could help communities adapt to the climate and ecological emergencies.
     link: https://www.permaculture.org.uk/
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-andy-goldring.jpg
   - name: Claude Hendrickson
     organisation: Community-led housing
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Community-led housing campaigner with over 30 years in community
       development, who helped make the Frontline self-build project in Leeds
@@ -123,7 +125,8 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-claude-hendrickson.jpg
   - name: Ruth Ben-Tovim
     organisation: Town Anywhere
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Community artist and facilitator. Runs Town Anywhere: Rehearsing the
       Future, a day of community visioning, and co-founded Culture Declares
@@ -132,25 +135,29 @@ speakers:
     photo: /assets/festival/ruth-ben-tovim.jpg
   - name: East Marsh United
     organisation: Grimsby
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
-      Grassroots group tackling poverty in Grimsby's East Marsh through
-      housing, greening, retrofit and creative projects, holding a growing
-      number of buildings for the community for good.
+      Grassroots group tackling poverty in Grimsby's East Marsh through housing,
+      greening, retrofit and creative projects, holding a growing number of
+      buildings for the community for good.
     link: https://eastmarshunited.org/
     photo: /assets/festival/east-marsh-united.jpg
   - name: Simon Opher
     organisation: MP for Stroud
-    years: [2024, 2025]
+    years:
+      - 2024
+      - 2025
     blurb: >-
       MP for Stroud since 2024 and a GP before that, awarded an MBE for
-      championing social prescribing. Spoke about community ownership of
-      pubs, shops and land.
+      championing social prescribing. Spoke about community ownership of pubs,
+      shops and land.
     link: https://simonopher.org/
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-simon-opher.jpg
   - name: Jem Bendell
     organisation: Deep Adaptation Forum
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Emeritus professor of sustainability leadership at the University of
       Cumbria and founder of the Deep Adaptation Forum. Gave the 2025 closing
@@ -159,16 +166,18 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-jem-bendell.jpg
   - name: Clare Farrell
     organisation: The Humanity Project
-    years: [2024]
+    years:
+      - 2024
     blurb: >-
-      Co-founder of Extinction Rebellion and a convenor of the Humanity
-      Project. Talked about using assemblies to build relationships across
-      climate, racism and the cost of living.
+      Co-founder of Extinction Rebellion and a convenor of the Humanity Project.
+      Talked about using assemblies to build relationships across climate,
+      racism and the cost of living.
     link: https://humanityproject.uk/
     photo: /assets/festival/clare-farrell.jpg
   - name: Cecosesola
     organisation: Venezuela
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       A network of community organisations that provides food, health care,
       funeral services and savings to more than 100,000 families, with a flat
@@ -177,7 +186,8 @@ speakers:
     photo: /assets/festival/cecosesola.jpg
   - name: Maff Potts
     organisation: Camerados
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Founded Camerados, now in over 300 neighbourhoods, which sets up Public
       Living Rooms where people going through tough times can keep each other
@@ -186,53 +196,60 @@ speakers:
     photo: /assets/festival/maff-potts.jpg
   - name: Matthew Slater
     organisation: Community Forge
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Writes software for complementary currencies. Co-founded Community Forge
-      and co-wrote the Credit Commons white paper, a mutual credit money
-      system for the solidarity economy.
+      and co-wrote the Credit Commons white paper, a mutual credit money system
+      for the solidarity economy.
     link: https://communityforge.net/en
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-matthew-slater.jpg
   - name: Camila Vergara
     organisation: University of Essex
-    years: [2024]
+    years:
+      - 2024
     blurb: >-
       Legal theorist and historian who co-leads the Energy Commons research
-      project at the University of Essex. Spoke on the history of enclosure
-      and on energy commoning, with examples from Chile.
+      project at the University of Essex. Spoke on the history of enclosure and
+      on energy commoning, with examples from Chile.
     link: https://www.essex.ac.uk/centres-and-institutes/commons-organising-values-equalities-and-resilience/our-research
   - name: Diana Finch
     organisation: Value Beyond Money
-    years: [2024]
+    years:
+      - 2024
     blurb: >-
       Ran the Bristol Pound as managing director and wrote Value Beyond Money
-      about it. Spoke on why local money struggled to reach the mainstream,
-      and on tokens that count things other than money.
+      about it. Spoke on why local money struggled to reach the mainstream, and
+      on tokens that count things other than money.
     link: https://www.linkedin.com/in/dianafinch/
     photo: /assets/festival/diana-finch.jpg
   - name: Dave Darby
     organisation: Stroud Commons, Growing the Commons
-    years: [2024, 2026]
+    years:
+      - 2024
+      - 2026
     blurb: >-
       Founded Lowimpact.org, now Growing the Commons, and helped start Stroud
-      Commons and Stroud Housing Commons. Introduced the commons economy in
-      2024 ("own it together, make it affordable, keep it forever") and its
-      financial tools in 2026.
+      Commons and Stroud Housing Commons. Introduced the commons economy in 2024
+      ("own it together, make it affordable, keep it forever") and its financial
+      tools in 2026.
     link: https://growingthecommons.org/
     photo: /assets/festival/dave-darby.jpg
   - name: Dil Green
     organisation: Mutual Credit Services
-    years: [2024, 2025]
+    years:
+      - 2024
+      - 2025
     blurb: >-
-      Founder of Mutual Credit Services and co-founder of Local Loop
-      Merseyside, building finance that is run by and for the people and
-      businesses who use it. Started the Festival of Commoning and drove the
-      first one in 2024.
+      Founder of Mutual Credit Services and co-founder of Local Loop Merseyside,
+      building finance that is run by and for the people and businesses who use
+      it. Started the Festival of Commoning and drove the first one in 2024.
     link: https://www.mutualcredit.services/
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-dil-green.jpg
   - name: Claire Mellier
     organisation: Iswe Foundation
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Facilitator and researcher in participatory democracy. Co-founded the
       Global Citizens' Assembly and co-designed the Global Assembly for COP26.
@@ -240,16 +257,18 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-claire-mellier.jpg
   - name: Zoë Blackler
     organisation: Kairos
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
-      Founder and director of Kairos, and a journalist and editor who has
-      worked on investigations for The Guardian, the Bureau of Investigative
-      Journalism and campaign groups.
+      Founder and director of Kairos, and a journalist and editor who has worked
+      on investigations for The Guardian, the Bureau of Investigative Journalism
+      and campaign groups.
     link: https://www.kairos.london/
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-zoe-blackler.jpg
   - name: Sara Arnold
     organisation: Fashion Act Now
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Co-founder of Fashion Act Now, working for alternatives to industrial
       fashion: clothing cultures that look after people and planet, and a
@@ -258,7 +277,8 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-sara-arnold.jpg
   - name: Chris Cook
     organisation: Island Power
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Opened the second day with stories from a long career in markets and
       mutual finance. Works on "nondominium" agreements that share an asset
@@ -267,33 +287,37 @@ speakers:
     photo: /assets/festival/chris-cook.jpg
   - name: Simon Lennane
     organisation: Creating Community Health
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
-      A GP and an author of Creating Community Health, on the part
-      communities play in keeping people well and connected.
+      A GP and an author of Creating Community Health, on the part communities
+      play in keeping people well and connected.
     link: https://www.communityhealth.uk/
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-simon-lennane.jpg
   - name: Bruce White
     organisation: OICD
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Anthropologist and co-founder of the Organization for Identity and
-      Cultural Development, which works to counter polarisation and
-      propaganda that turns identities into weapons.
+      Cultural Development, which works to counter polarisation and propaganda
+      that turns identities into weapons.
     link: https://oicd.net/
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-bruce-white.jpg
   - name: Sonia Bussu
     organisation: University of Birmingham
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Researches and teaches public policy, focusing on participatory
-      governance, democratic innovation and arts-based ways to involve people
-      in decisions.
+      governance, democratic innovation and arts-based ways to involve people in
+      decisions.
     link: https://www.birmingham.ac.uk/staff/profiles/gov/bussu-sonia
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-sonia-bussu.jpg
   - name: The Humanity Project
     organisation: Assembly culture
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Helps neighbourhoods across the UK hold assemblies, so people can listen
       to each other, connect across difference and act together.
@@ -301,7 +325,8 @@ speakers:
     photo: /assets/festival/humanity-project.jpg
   - name: Rob Callender
     organisation: Kin Cooperative
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Co-founder of Kin, a not-for-profit co-operative platform that helps
       groups pool their money. Also organises around debt, ecology and mutual
@@ -310,7 +335,8 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-rob-callender.jpg
   - name: Danny Balla
     organisation: Bristol Commons, Coexist
-    years: [2024]
+    years:
+      - 2024
     blurb: >-
       Leads the Bristol Commons, started by Coexist in 2023 to bring community
       and cultural spaces in Bristol into shared ownership. Told the story of
@@ -320,7 +346,8 @@ speakers:
     photo: /assets/festival/danny-balla.jpg
   - name: Flick Monk
     organisation: Platform
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Community and public energy campaigner at Platform, pushing for
       communities to share in owning Scotland's energy system.
@@ -328,25 +355,28 @@ speakers:
     photo: /assets/festival/flick-monk.jpg
   - name: Rachael Forster
     organisation: Landmatch England
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Central coordinator of Landmatch England, which connects people looking
-      for land with landowners. Also works with Tamar Grow Local on land
-      access and local food hubs.
+      for land with landowners. Also works with Tamar Grow Local on land access
+      and local food hubs.
     link: https://landmatchengland.org.uk/
     photo: /assets/festival/rachael-forster.jpg
   - name: Lee Robb
     organisation: Positive Carrickfergus
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
-      Founded Positive Carrickfergus, which leads community regeneration in
-      the Northern Irish town, and co-founded the member-owned Carrick
-      Greengrocers and Repair Café NI.
+      Founded Positive Carrickfergus, which leads community regeneration in the
+      Northern Irish town, and co-founded the member-owned Carrick Greengrocers
+      and Repair Café NI.
     link: https://positivecarrickfergus.org/
     photo: /assets/festival/lee-robb.jpg
   - name: Rowan Mackay
     organisation: Community Led Homes
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Senior adviser at Community Led Homes and PhD researcher at Sheffield
       Hallam University, specialising in community-led housing.
@@ -354,25 +384,28 @@ speakers:
     photo: /assets/festival/rowan-mackay.jpg
   - name: Paul Kahawatte
     organisation: Navigate
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
-      Mediator, facilitator and trainer, and co-director of Navigate, a
-      workers' co-operative that helps groups work through conflict and make
-      decisions together.
+      Mediator, facilitator and trainer, and co-director of Navigate, a workers'
+      co-operative that helps groups work through conflict and make decisions
+      together.
     link: https://www.navigate.org.uk/
     photo: /assets/festival/paul-kahawatte.jpg
   - name: Marcus Saul
     organisation: Island Power
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Research fellow at UCL's Institute for Strategy, Resilience and Security
-      and managing partner of Island Power, which builds local "energy
-      islands" with new legal, financial and technical designs.
+      and managing partner of Island Power, which builds local "energy islands"
+      with new legal, financial and technical designs.
     link: https://www.island-power.net/
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-marcus-saul.jpg
   - name: Tom Woodroof
     organisation: Local Loop Merseyside
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Co-founded Mutual Credit Services and Local Loop Merseyside with Dil
       Green, and convenes the Circular Trade Analytics forum.
@@ -380,15 +413,17 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-tom-woodroof.jpg
   - name: David Heath
     organisation: Liberating Structures London
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
-      Founder of Liberating Structures London. A systems architect and
-      engineer who designs and runs large engagement workshops.
+      Founder of Liberating Structures London. A systems architect and engineer
+      who designs and runs large engagement workshops.
     link: https://liberatingstructureslondon.org.uk/
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-david-heath.jpg
   - name: Tony Cealy
     organisation: Participatory democracy
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Runs joyful, creative participatory processes that help citizens,
       advocates and policymakers shape fairer policies together, working with
@@ -397,33 +432,36 @@ speakers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-tony-cealy.jpg
   - name: Sue Bell
     organisation: Credit Commons Society
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
-      Helped shape the festival. Sat on the panel on collaborative finance,
-      and with Chik Shimasaki held the conversation with Carne Ross.
+      Helped shape the festival. Sat on the panel on collaborative finance, and
+      with Chik Shimasaki held the conversation with Carne Ross.
     link: https://creditcommonssociety.org/
     photo: /assets/festival/sue-bell.jpg
   - name: The Heavens Valley
     organisation: Community Benefit Society
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
-      102 acres of meadow and ancient woodland on the edge of Stroud, bought
-      by the community after a campaign that began in 2023. Led a walk and
-      talk on caring for common land.
+      102 acres of meadow and ancient woodland on the edge of Stroud, bought by
+      the community after a campaign that began in 2023. Led a walk and talk on
+      caring for common land.
     link: https://www.heavensvalley.org.uk/
     photo: /assets/festival/heavens-valley.jpg
   - name: Julian Jones
     organisation: Water21
-    years: [2024]
+    years:
+      - 2024
     blurb: >-
-      Spoke about reed-bed sewage treatment from Stroud to Sudan,
-      nature-based solutions and a water commons for Stroud. Also helped
-      shape the festival.
+      Spoke about reed-bed sewage treatment from Stroud to Sudan, nature-based
+      solutions and a water commons for Stroud. Also helped shape the festival.
     link: https://www.water21.org.uk/
     photo: /assets/festival/julian-jones.jpg
   - name: Trinity Rooms
     organisation: Stroud
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Community food, health and eco hub with a pantry, café, repair café and
       youth club. Hosted Cooking for Community and the closing dinner.
@@ -431,24 +469,27 @@ speakers:
     photo: /assets/festival/trinity-rooms.jpg
   - name: Paganhill Community Group
     organisation: Stroud
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
-      Runs community lunches, a food hub and more from The Octagon in
-      Paganhill. Jaqui Smith and Lou shared how they build community from
-      people's strengths rather than their needs.
+      Runs community lunches, a food hub and more from The Octagon in Paganhill.
+      Jaqui Smith and Lou shared how they build community from people's
+      strengths rather than their needs.
     link: https://paganhill.org.uk/
     photo: /assets/festival/paganhill.jpg
   - name: The Long Table
     organisation: Brimscombe
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
-      Pay-as-you-can community restaurants in Brimscombe and Cirencester.
-      Hosted the Friday night festival dinner.
+      Pay-as-you-can community restaurants in Brimscombe and Cirencester. Hosted
+      the Friday night festival dinner.
     link: https://thelongtableonline.com/
     photo: /assets/festival/long-table.jpg
   - name: Ama Valentine
     organisation: Common Soil
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Common Soil is a community farm where local people grow food together,
       supported by veg box members. Co-hosted a morning in the field on
@@ -457,7 +498,8 @@ speakers:
     photo: /assets/festival/common-soil.jpg
   - name: Iris Partridge
     organisation: ResNet
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Resilience Network helps underserved neighbourhoods prepare for climate
       change, including through a community-owned rooftop solar and battery
@@ -466,7 +508,8 @@ speakers:
     photo: /assets/festival/iris-partridge.jpg
   - name: Jess Farr
     organisation: Stroud Area Community Energy Network
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Coordinator of Transition Stroud, who helped set up the Stroud Area
       Community Energy Network to grow community-owned clean energy.
@@ -474,16 +517,17 @@ speakers:
     photo: /assets/festival/jess-farr.jpg
   - name: Periscope
     organisation: Participatory art
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
-      Makes free, participatory art events for all ages. Invited people to
-      help make a shared textile piece about what our commons are and could
-      be.
+      Makes free, participatory art events for all ages. Invited people to help
+      make a shared textile piece about what our commons are and could be.
     link: https://periscopics.wordpress.com/
     photo: /assets/festival/periscope.jpg
   - name: Michel Rauchs
     organisation: Commons Lab
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Presented Commons Lab, being set up with Chik Shimasaki to fund and
       support experimental commons projects.
@@ -491,7 +535,10 @@ speakers:
     photo: /assets/festival/michel-rauchs.jpg
   - name: Chik Shimasaki
     organisation: Stroud Commons, Commons Lab
-    years: [2024, 2025, 2026]
+    years:
+      - 2024
+      - 2025
+      - 2026
     blurb: >-
       Led the Climbing Commons, Stroud's community bouldering gym, and set up
       Commons Lab to research and support commons projects. Led the 2025
@@ -500,38 +547,41 @@ speakers:
     photo: /assets/festival/chik-shimasaki.jpg
   - name: Amrit Sachar
     organisation: Stroud Housing Commons
-    years: [2024]
+    years:
+      - 2024
     blurb: >-
-      Set out the vision and ethics of Stroud Housing Commons, and answered
-      the questions investors ask about housing vouchers.
+      Set out the vision and ethics of Stroud Housing Commons, and answered the
+      questions investors ask about housing vouchers.
     link: /projects-in-progress.html#housing
   - name: Ronan Murphy
     organisation: Energy commons research
-    years: [2024]
+    years:
+      - 2024
     blurb: >-
-      Shared early findings from a University of Essex survey on energy
-      commons in Stroud, and helped shape the festival.
+      Shared early findings from a University of Essex survey on energy commons
+      in Stroud, and helped shape the festival.
   - name: Kirsten Scott
-    years: [2025]
-    blurb: >-
-      Spoke about fashion and the commons with Sara Arnold.
-
+    years:
+      - 2025
+    blurb: Spoke about fashion and the commons with Sara Arnold.
 performers_title: Comedy and music
 performers_intro: >-
-  The evening acts: comedy nights in 2024 and 2025, then a party and a choir
-  in 2026.
+  The evening acts: comedy nights in 2024 and 2025, then a party and a choir in
+  2026.
 performers:
   - name: Mark Thomas
     organisation: Comedian
-    years: [2024]
+    years:
+      - 2024
     blurb: >-
-      Comedian who headlined the Comedy of the Commons on the first
-      festival's Saturday night.
+      Comedian who headlined the Comedy of the Commons on the first festival's
+      Saturday night.
     link: https://markthomasinfo.co.uk/
     photo: /assets/festival/mark-thomas.jpg
   - name: Wendy Wason
     organisation: Comedian
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
       Scottish actor and comedian, seen in Coupling and The IT Crowd, who has
       toured as support for Katherine Ryan and Shappi Khorsandi.
@@ -539,43 +589,46 @@ performers:
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-wendy-wason.jpg
   - name: Funmbi Omotayo
     organisation: Comedian
-    years: [2025]
-    blurb: >-
-      Headlining stand-up comedian and Best Newcomer at the Black Comedy
-      Awards.
+    years:
+      - 2025
+    blurb: Headlining stand-up comedian and Best Newcomer at the Black Comedy Awards.
     link: https://www.comedy.co.uk/people/funmbi_omotayo/
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-funmbi-omotayo.jpg
   - name: Suse Steed
     organisation: Comedian
-    years: [2024]
+    years:
+      - 2024
     blurb: >-
       Stand-up comedian who shared the Comedy of the Commons bill with Mark
       Thomas. Shows include Money Walks, an unofficial story of capitalism.
     link: https://www.comedy.co.uk/people/susie_steed/
   - name: Jake Donaldson
     organisation: Comedian
-    years: [2025]
-    blurb: >-
-      Stand-up comedian and a finalist in the BBC New Comedy Award 2024.
+    years:
+      - 2025
+    blurb: Stand-up comedian and a finalist in the BBC New Comedy Award 2024.
     link: https://www.jakedonaldsoncomedy.com/
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-jake-donaldson.jpg
   - name: Bas Rahman
     organisation: Comedian
-    years: [2025]
+    years:
+      - 2025
     blurb: >-
-      Stand-up comedian and writer who has written for Never Mind the
-      Buzzcocks and was part of the BBC Writers Room.
+      Stand-up comedian and writer who has written for Never Mind the Buzzcocks
+      and was part of the BBC Writers Room.
     photo: /assets/stories/come-to-the-festival-of-commoning-in-stroud-sep-12-13/speaker-bas-rahman.jpg
   - name: Black Ark Media
     organisation: Friday night party
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Brought The Collective to Stroud Brewery: hip hop, dance and spoken word
       celebrating Black history and culture, with DJ Robbie Duncan, Jussara
       Nazare, Griz-O and Kameel.
   - name: Sophie Winter and The Caw
     organisation: Music
-    years: [2026]
+    years:
+      - 2026
     blurb: >-
       Singer, conductor and theatre maker who leads the Some Voices choir in
       Stroud. The Caw is a Stroud vocal collective singing original and
