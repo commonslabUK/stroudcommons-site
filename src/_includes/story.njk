@@ -19,10 +19,10 @@ layout: base.njk
       {%- endif %}
 {{ content | safe }}
       </div>
-      <form class="signup-slim" data-stub data-email="{{ site.contact_email }}" novalidate aria-labelledby="signup-title">
+      <form class="signup-slim" {% if site.signup.mailerlite_form %}action="{{ site.signup.mailerlite_form }}" method="post" data-signup{% else %}data-stub{% endif %} data-email="{{ site.contact_email | atEmail }}" data-thanks="{{ site.signup.thanks }}" novalidate aria-labelledby="signup-title">
         <p id="signup-title"><b>Sign up for new articles.</b> Around once a month. Unsubscribe any time.</p>
         <label class="sr-only" for="signup-email">Your email address</label>
-        <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="Your email address">
+        <input id="signup-email" name="fields[email]" type="email" autocomplete="email" placeholder="Your email address" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
         <button class="btn ghost" type="submit">Sign up</button>
         <p class="form-msg" role="status"></p>
       </form>

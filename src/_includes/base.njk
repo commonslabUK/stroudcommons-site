@@ -63,7 +63,7 @@
         <ul><li><a href="/contact.html">Send us a message</a></li><li><a href="/partners.html">Partners and friends</a></li><li><a href="/#about">Privacy</a></li></ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>Stroud, Gloucestershire</span><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></div>
+    <div class="foot-bottom"><span>Stroud, Gloucestershire</span><span>{{ site.contact_email | atEmail }}</span></div>
   </div>
 </footer>
 

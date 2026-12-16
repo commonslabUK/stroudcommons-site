@@ -239,9 +239,9 @@ description: "Stroud Commons: things Stroud owns, runs and keeps together. A cli
         <h2 id="join-title">Sign up for new articles</h2>
         <p class="muted" style="margin-top:0.8rem">Around once a month. Unsubscribe any time.</p>
       </div>
-      <form data-stub data-email="{{ site.contact_email }}" novalidate>
+      <form {% if site.signup.mailerlite_form %}action="{{ site.signup.mailerlite_form }}" method="post" data-signup{% else %}data-stub{% endif %} data-email="{{ site.contact_email | atEmail }}" data-thanks="{{ site.signup.thanks }}" novalidate>
         <label for="email">Your email address</label>
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <input id="email" name="fields[email]" type="email" autocomplete="email" placeholder="you@example.com" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
         <button class="btn" type="submit">Sign up</button>
         <p class="form-msg" role="status"></p>
       </form>

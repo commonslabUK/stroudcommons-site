@@ -47,6 +47,22 @@ function embedVideos(html) {
   });
 }
 
+const EMAIL = /([A-Za-z0-9._%+-]+)@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g;
+function atEmail(text) {
+  return String(text || "").replace(EMAIL, "$1 at $2");
+}
+function hideEmails(html) {
+  // Mailto links become plain text. If the link text was something else
+  // ("email the team"), keep it and add the address after it.
+  html = html.replace(/<a\b[^>]*href=["']mailto:([^"'?]+)[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi, (m, address, inner) => {
+    const text = inner.replace(/<[^>]+>/g, "").trim();
+    const shown = atEmail(decodeURIComponent(address));
+    return !text || text.includes("@") || text === address ? shown : `${inner} (${shown})`;
+  });
+  // Addresses in the page text (not in attributes such as placeholders).
+  return html.replace(/>([^<]+)</g, (m, text) => ">" + atEmail(text) + "<");
+}
+
 export default function (eleventyConfig) {
   eleventyConfig.addDataExtension("yml,yaml", (contents) => yaml.load(contents));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/styles.css": "styles.css", "src/site.js": "site.js" });
@@ -104,6 +120,14 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addTransform("youtube", function (content) {
     return (this.page.outputPath || "").endsWith(".html") ? embedVideos(content) : content;
+  });
+
+  // Email addresses are shown as "hello at stroudcommons.org", never as a
+  // clickable mailto link, so spam bots can't harvest them. This covers
+  // addresses typed into articles in Pages CMS too.
+  eleventyConfig.addFilter("atEmail", atEmail);
+  eleventyConfig.addTransform("hide-emails", function (content) {
+    return (this.page.outputPath || "").endsWith(".html") ? hideEmails(content) : content;
   });
 
   return {

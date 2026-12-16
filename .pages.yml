@@ -327,6 +327,13 @@ content:
           - { name: label, label: Page name, type: string, required: true }
           - { name: note, label: One line about it, type: string }
           - { name: link, label: Link address, type: string, required: true, description: "For a page on this site, start with a slash, for example /climbing.html." }
+      - name: signup
+        label: Article sign-up
+        type: object
+        description: The "Sign up for new articles" boxes on the homepage and under each article.
+        fields:
+          - { name: mailerlite_form, label: MailerLite form address, type: string, description: "In MailerLite, open your sign-up form, choose Embed, and copy the address after action= in the HTML code. It looks like https://assets.mailerlite.com/jsonp/123456/forms/987654321/subscribe. Leave empty and the boxes ask people to email us instead." }
+          - { name: thanks, label: Thank-you message, type: string, description: "Shown after someone signs up. If MailerLite asks new subscribers to confirm by email (double opt-in), say so here." }
       - { name: footer_text, label: Footer description, type: text, description: The short description under Stroud Commons at the bottom of every page. }
 
   - name: about

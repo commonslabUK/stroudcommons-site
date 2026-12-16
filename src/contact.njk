@@ -48,9 +48,9 @@ description: Send a message to the Stroud Commons team.
         </div>
         <div class="send">
           <button class="btn" type="submit"{% if not contact.form_key %} disabled{% endif %}>Send message</button>
-          <p class="form-msg" role="status">{% if not contact.form_key %}The form isn't switched on yet. Please email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a> instead.{% endif %}</p>
+          <p class="form-msg" role="status">{% if not contact.form_key %}The form isn't switched on yet. Please email {{ site.contact_email | atEmail }} instead.{% endif %}</p>
         </div>
-        <p class="privacy">We only use your details to reply to you. The form is run by Web3Forms, which passes your message to us by email and doesn't keep a copy. You can also email us at <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
+        <p class="privacy">We only use your details to reply to you. The form is run by Web3Forms, which passes your message to us by email and doesn't keep a copy. You can also email us at {{ site.contact_email | atEmail }}.</p>
       </form>
       <div class="contact-done" hidden tabindex="-1">
         <h2>Thanks, your message is on its way</h2>

@@ -101,13 +101,39 @@
     }
   }
 
-  // 6. Article sign-up forms: not yet connected to the mailing list, so point people to the email address.
+  // 6. Article sign-up forms. With a MailerLite form address set in Pages CMS
+  // (Site settings), the email goes straight to MailerLite and the visitor stays
+  // on the page. Without one, the form points people to the email address.
   document.querySelectorAll('form[data-stub]').forEach(function (form) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var msg = form.querySelector('.form-msg');
       var email = form.getAttribute('data-email');
       if (msg) msg.textContent = 'Sign-ups open soon.' + (email ? ' To join the list now, email ' + email + '.' : '');
+    });
+  });
+  document.querySelectorAll('form[data-signup]').forEach(function (form) {
+    var input = form.querySelector('input[type="email"]');
+    var button = form.querySelector('button[type="submit"]');
+    var msg = form.querySelector('.form-msg');
+    var say = function (text) { if (msg) msg.textContent = text; };
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!input.value.trim() || !input.checkValidity()) { say('Please enter a valid email address.'); input.focus(); return; }
+      button.disabled = true;
+      say('Signing you up…');
+      fetch(form.action, { method: 'POST', body: new FormData(form) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.success) throw new Error('not accepted');
+          form.reset();
+          say(form.getAttribute('data-thanks') || 'Thanks for signing up.');
+        })
+        .catch(function () {
+          var email = form.getAttribute('data-email');
+          say('Sorry, that didn\'t work. Please try again' + (email ? ', or email ' + email : '') + '.');
+        })
+        .then(function () { button.disabled = false; });
     });
   });
 

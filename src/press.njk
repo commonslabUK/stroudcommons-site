@@ -81,7 +81,7 @@ description: Stroud Commons in brief, with key figures, logos to download and wh
         <div class="links">
           <a class="btn" href="/contact.html?about=press">Send us a message</a>
           {%- if site.contact_email %}
-          <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>
+          <span>Or email {{ site.contact_email | atEmail }}</span>
           {%- endif %}
         </div>
       </div>
