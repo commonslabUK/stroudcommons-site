@@ -26,7 +26,14 @@
     <a class="brand" href="/"><img src="/assets/logo/roundel-primary-small.svg" alt="" width="200" height="200" eleventy:ignore>Stroud Commons</a>
     <nav class="nav" aria-label="Main">
       <a href="/#commoning">What is commoning</a>
-      <a href="/#commons"{% if nav == "commons" %} aria-current="page"{% endif %}>Our commons</a>
+      <details class="nav-drop{% if nav == "commons" %} is-current{% endif %}">
+        <summary>Our commons</summary>
+        <ul>
+        {%- for m in site.commons_menu %}
+          <li><a href="{{ m.link }}"{% if page.url == m.link %} aria-current="page"{% endif %}><b>{{ m.label }}</b>{% if m.note %}<span>{{ m.note }}</span>{% endif %}</a></li>
+        {%- endfor %}
+        </ul>
+      </details>
       <a href="/stories.html"{% if nav == "stories" %} aria-current="page"{% endif %}>Articles</a>
       <a href="/#directory">Projects</a>
       <a class="btn" href="/#needed">Get involved</a>

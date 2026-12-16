@@ -177,3 +177,25 @@
     window.addEventListener('hashchange', function () { if (yearFromHash()) showYear(yearFromHash()); });
   }
 })();
+
+/* "Our commons" dropdown: close it on Escape, on a click elsewhere, or when another opens. */
+(function () {
+  var drops = Array.prototype.slice.call(document.querySelectorAll('.nav-drop'));
+  if (!drops.length) return;
+  document.addEventListener('click', function (e) {
+    drops.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    drops.forEach(function (d) {
+      if (!d.open) return;
+      d.open = false;
+      if (d.contains(document.activeElement)) d.querySelector('summary').focus();
+    });
+  });
+  drops.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) drops.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+})();

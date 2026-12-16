@@ -318,6 +318,15 @@ content:
     path: src/_data/site.yml
     fields:
       - { name: contact_email, label: Contact email, type: string, description: Shown on the contact page for people who'd rather email. }
+      - name: commons_menu
+        label: Our commons menu
+        type: object
+        description: The pages listed when someone opens "Our commons" in the top menu.
+        list: { min: 1, max: 8 }
+        fields:
+          - { name: label, label: Page name, type: string, required: true }
+          - { name: note, label: One line about it, type: string }
+          - { name: link, label: Link address, type: string, required: true, description: "For a page on this site, start with a slash, for example /climbing.html." }
       - { name: footer_text, label: Footer description, type: text, description: The short description under Stroud Commons at the bottom of every page. }
       - { name: prototype_note, label: Note in the prototype banner, type: string }
 

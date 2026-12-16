@@ -1,3 +1,13 @@
 contact_email: hello@stroudcommons.org
+commons_menu:
+  - label: Commons in the making
+    note: Where each project is at and how it works
+    link: /projects-in-progress.html
+  - label: Climbing Commons
+    note: The bouldering gym at Brimscombe Mill
+    link: /climbing.html
+  - label: Festival of Commoning
+    note: Speakers, films and what's next
+    link: /festival.html
 footer_text: Stroud Commons is a hub for commons projects in Stroud, including climbing, housing, festival and more.
 prototype_note: Illustrations, sample directory entries and some links are placeholders.
