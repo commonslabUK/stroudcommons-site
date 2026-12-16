@@ -91,16 +91,16 @@ projects:
     colour: ochre
     status_label: Launching
     text: >-
-      Homes bought without debt, let at fair rents and never sold on. The first
-      house is being finalised.
+      Homes bought out of the market, maintained well and let at fair rents. The
+      first house is being finalised.
     link_label: Ask about housing
     link: /contact.html?about=housing
   - name: Tiny House Commons
     colour: blue
     status_label: Forming
     text: >-
-      Moveable homes for trainee growers on local farms, and a workshop where
-      tradespeople teach young people to build them.
+      Moveable, well insulated homes for trainee growers on local farms, and a
+      workshop where tradespeople teach young people to build them.
     link_label: How you can help
     link: "#needed"
   - name: Festival of Commoning
