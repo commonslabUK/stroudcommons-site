@@ -60,6 +60,19 @@ The 34 Stroud posts from the old blog were imported in December 2026. Posts abou
 
 Each article's main picture is its featured image from the old blog. The old festival site is offline, so the 27 speaker photos in "Come to the Festival of Commoning in Stroud, Sep 12 & 13" (2025) were recovered from the Internet Archive.
 
+## New articles from WordPress
+
+New articles are written in the Stroud Commons WordPress blog, which also emails them to subscribers. Once an hour, `.github/workflows/wordpress-articles.yml` runs `tools/import_wordpress.mjs`, which copies anything new to `src/stories/`, with its pictures, and republishes the site. It only reads from WordPress.
+
+- To copy an article straight away, open the repository's Actions tab, choose "Copy new WordPress articles", then "Run workflow".
+- Edit articles in WordPress, not here: when the WordPress version changes, the copy is replaced. The topic, summary, picture description and draft tick are the exception. Change those in Pages CMS and they're kept.
+- The topic is worked out from words in the title. To choose it yourself, give the WordPress article a category named Climbing, Housing, Festival, Food & land, Water & energy or Commons in Stroud.
+- Unpublishing or deleting an article in WordPress removes it here.
+- Only articles published after 16 August 2026 are copied. The older ones here were imported by hand and are edited in Pages CMS.
+- If WordPress can't be reached, nothing changes. The 8am run (UK winter time) fails if that's still so, and GitHub emails whoever last changed the schedule.
+
+If WordPress moves to another address, change `site` in `tools/wordpress.json`. That file also lists the articles copied so far.
+
 ## Latest Growing the Commons posts
 
 `tools/update_gtc_feed.py` reads the Growing the Commons Substack feed and saves the newest four posts to `src/_data/gtc_feed.json`, which the homepage and stories page show.

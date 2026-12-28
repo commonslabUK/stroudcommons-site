@@ -77,7 +77,7 @@ content:
       - name: body
         label: Story
         type: rich-text
-        description: "To show a YouTube video, paste its link on a line of its own. Big photos are resized automatically."
+        description: "Articles dated after 16 August 2026 that were written in WordPress: change the text there, not here, because the copy here is replaced. To show a YouTube video, paste its link on a line of its own. Big photos are resized automatically."
         options:
           format: html
           path: src/assets/uploads
