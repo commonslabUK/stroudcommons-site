@@ -186,8 +186,12 @@ async function getPicture(address) {
   return { type, data };
 }
 
-// Saves the article's pictures next to the others and points the article at them.
-async function withPictures(body, featured, slug, site) {
+// Each article's pictures go in a folder named after its WordPress number. Article names can be
+// long, and Windows can't open files whose whole path is over 260 characters.
+const folderFor = (id) => `wp-${id}`;
+
+// Fetches the article's pictures and points the article at the copies.
+async function withPictures(body, featured, folder, site) {
   const saved = new Map(); // original address -> picture on this site
   const files = new Map(); // file name -> data
   const taken = new Set();
@@ -199,11 +203,11 @@ async function withPictures(body, featured, slug, site) {
       const { type, data } = await getPicture(address);
       const name = pictureName(address, type, taken);
       files.set(name, data);
-      here = `/assets/stories/${slug}/${name}`;
+      here = `/assets/stories/${folder}/${name}`;
     } catch (e) {
       // Our own pictures should always load, so try the whole article again next time.
       if (new URL(address).hostname.endsWith(site)) throw new Error(`picture ${address}: ${e.message}`);
-      note("warning", `${slug}: linked to a picture instead of copying it (${e.message}): ${address}`);
+      note("warning", `${folder}: linked to a picture instead of copying it (${e.message}): ${address}`);
     }
     saved.set(key, here);
     return here;
@@ -267,12 +271,12 @@ function frontMatter(file) {
   return (m && yaml.load(m[1])) || {};
 }
 
-export async function convert(post, { site, slug, current = {}, isHere }) {
+export async function convert(post, { site, current = {}, isHere }) {
   const title = plain(post.title.rendered);
   const embedded = post._embedded || {};
   const media = embedded["wp:featuredmedia"]?.[0];
   const clean = cleanArticle(post.content.rendered, { base: post.link || site, isHere });
-  const { body, image, files } = await withPictures(clean, media?.source_url, slug, new URL(site).hostname.replace(/^www\./, ""));
+  const { body, image, files } = await withPictures(clean, media?.source_url, folderFor(post.id), new URL(site).hostname.replace(/^www\./, ""));
   const fields = {
     title,
     author: plain(embedded.author?.[0]?.name) || "Stroud Commons",
@@ -287,8 +291,8 @@ export async function convert(post, { site, slug, current = {}, isHere }) {
   return { title, files, text: `---\n${lines.join("\n")}\n---\n${body}` };
 }
 
-function savePictures(slug, files) {
-  const folder = path.join(PICTURES, slug);
+function savePictures(id, files) {
+  const folder = path.join(PICTURES, folderFor(id));
   fs.rmSync(folder, { recursive: true, force: true });
   if (!files.size) return;
   fs.mkdirSync(folder, { recursive: true });
@@ -318,8 +322,8 @@ async function main() {
         note("warning", `Not copied, because this site already has an article at /${slug}/`);
         continue;
       }
-      const { title, text, files } = await convert(post, { site, slug, current: known ? frontMatter(storyFile(slug)) : {}, isHere });
-      savePictures(slug, files);
+      const { title, text, files } = await convert(post, { site, current: known ? frontMatter(storyFile(slug)) : {}, isHere });
+      savePictures(id, files);
       fs.writeFileSync(storyFile(slug), text);
       state.articles[id] = { slug, modified };
       done.push(`${known ? "Update" : "Add"} article from WordPress: ${title}`);
@@ -333,7 +337,7 @@ async function main() {
   for (const [id, { slug }] of Object.entries(state.articles)) {
     if (listed.has(id) || !(await isGone(site, id))) continue;
     fs.rmSync(storyFile(slug), { force: true });
-    savePictures(slug, new Map());
+    savePictures(id, new Map());
     delete state.articles[id];
     done.push(`Remove article no longer published in WordPress: ${slug}`);
   }
