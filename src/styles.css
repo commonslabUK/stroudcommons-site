@@ -185,7 +185,7 @@ details.faq .answer { padding-bottom: 1rem; display: grid; gap: 0.6rem; color: v
 .join .wrap { padding-block: clamp(2.5rem, 4.5vw, 4rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: center; border-top: 1px solid var(--ink); }
 .signup .form-msg { min-height: 0; }
 .signup .form-msg:empty { display: none; }
-.signup-frame { display: block; width: 100%; max-width: 26rem; height: 0; border: 0; }
+.signup-frame { display: block; width: 100%; height: 0; border: 0; transform-origin: 0 0; }
 .signup-help { font-size: 0.95rem; }
 .form-msg { flex-basis: 100%; font-size: 0.9rem; color: var(--moss); min-height: 1.4em; }
 /* Quiet sign-up at the end of each article */

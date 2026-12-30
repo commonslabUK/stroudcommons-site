@@ -115,11 +115,26 @@
       frame.title = 'Sign up for new articles';
       frame.src = link.href;
       var ready = false;
+      var formHeight = 0;
+      // MailPoet's form is 416px wide, so it's scaled down to fit phones. Google's spam-check badge
+      // sits in the bottom right corner: it gets 84px beside the form, or 76px below it on phones.
+      var fit = function () {
+        if (!formHeight) return;
+        var beside = box.clientWidth >= 500;
+        var scale = Math.min(1, box.clientWidth / 416);
+        var height = formHeight + (beside ? 0 : 76);
+        frame.style.width = (beside ? 500 : 416) + 'px';
+        frame.style.height = height + 'px';
+        frame.style.transform = scale < 1 ? 'scale(' + scale + ')' : '';
+        frame.style.marginBottom = scale < 1 ? -height * (1 - scale) + 'px' : '';
+      };
+      window.addEventListener('resize', fit);
       var slow = setTimeout(function () { msg.textContent = ''; help.hidden = false; }, 8000);
       window.addEventListener('message', function (e) {
         var height = e.source === frame.contentWindow && e.data ? parseInt(e.data.MailPoetIframeHeight, 10) : 0;
         if (!height) return;
-        frame.style.height = height + 'px';
+        formHeight = height;
+        fit();
         if (ready) return;
         ready = true;
         clearTimeout(slow);
