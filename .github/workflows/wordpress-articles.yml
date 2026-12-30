@@ -1,11 +1,12 @@
-# Copies new articles from the Stroud Commons WordPress blog onto the site, once an hour.
+# Copies new articles from the Stroud Commons WordPress blog onto the site.
+# GitHub is asked to run this every 20 minutes but skips many of them, so it can take a few hours.
 # To do it straight away: Actions > Copy new WordPress articles > Run workflow.
 # How it works is explained at the top of tools/import_wordpress.mjs.
 name: Copy new WordPress articles
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "11,31,51 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,6 +31,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Copy new and changed articles
+        env:
+          GH_TOKEN: ${{ github.token }} # to see whether a problem was already reported today
         run: node tools/import_wordpress.mjs
       # One article failing doesn't hold back the others. The job still shows as failed.
       - name: Check the site still builds, then publish

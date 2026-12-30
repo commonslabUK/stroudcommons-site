@@ -1,0 +1,12 @@
+{#- The "Sign up by email" button. Clicking it opens the MailPoet form from WordPress in its place (see site.js), so
+    WordPress and its spam check aren't loaded on every page. Without JavaScript it opens the form as a page. -#}
+{%- if site.signup.mailpoet_form %}
+{%- set form = wordpress.site + "/?mailpoet_form_iframe=" + site.signup.mailpoet_form %}
+<div class="signup" data-signup>
+  <a class="btn{% if ghost %} ghost{% endif %}" href="{{ form }}">Sign up by email</a>
+  <p class="form-msg" role="status"></p>
+  <p class="signup-help" hidden>The form is taking a while. You can <a href="{{ form }}" target="_blank" rel="noopener">open it on its own page</a>, or email {{ site.contact_email | atEmail }} and we'll add you.</p>
+</div>
+{%- else %}
+<p>To join the list, email {{ site.contact_email | atEmail }}.</p>
+{%- endif %}

@@ -10,6 +10,5 @@ commons_menu:
     note: Speakers, films and what's next
     link: /festival.html
 signup:
-  mailerlite_form: ""
-  thanks: Thanks for signing up. Look out for an email from us to confirm.
+  mailpoet_form: "8"
 footer_text: Stroud Commons is a hub for commons projects in Stroud, including climbing, housing, festival and more.

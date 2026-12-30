@@ -183,20 +183,18 @@ details.faq .answer { padding-bottom: 1rem; display: grid; gap: 0.6rem; color: v
 
 /* Newsletter */
 .join .wrap { padding-block: clamp(2.5rem, 4.5vw, 4rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: center; border-top: 1px solid var(--ink); }
-.join form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.join label { flex-basis: 100%; font-weight: 600; font-size: 0.95rem; }
-.join input[type="email"] { flex: 1 1 14rem; min-width: 0; font: inherit; padding: 0.7rem 0.85rem; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--white); color: var(--ink); }
-.join button { font: inherit; }
+.signup .form-msg { min-height: 0; }
+.signup .form-msg:empty { display: none; }
+.signup-frame { display: block; width: 100%; max-width: 26rem; height: 0; border: 0; }
+.signup-help { font-size: 0.95rem; }
 .form-msg { flex-basis: 100%; font-size: 0.9rem; color: var(--moss); min-height: 1.4em; }
 /* Quiet sign-up at the end of each article */
 .story-body:has(+ .signup-slim) { padding-bottom: 1.8rem; }
 .signup-slim { max-width: 42rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; font-size: 0.95rem; }
 .signup-slim > p:first-child { flex-basis: 100%; color: var(--muted); }
 .signup-slim > p:first-child b { color: var(--ink); font-weight: 600; }
-.signup-slim input { flex: 1 1 14rem; min-width: 0; font: inherit; padding: 0.5rem 0.75rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--white); color: var(--ink); }
 .signup-slim .btn { font: inherit; font-weight: 650; padding: 0.5rem 0.95rem; }
-.signup-slim .form-msg { min-height: 0; }
-.signup-slim .form-msg:empty { display: none; }
+.signup-slim .signup { flex: 1 1 100%; }
 
 /* Footer */
 .foot { background: var(--ink); color: var(--sand); }

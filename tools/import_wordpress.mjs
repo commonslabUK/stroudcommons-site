@@ -2,7 +2,7 @@
 //
 //   node tools/import_wordpress.mjs
 //
-// Runs every hour on GitHub (.github/workflows/wordpress-articles.yml). It only reads from WordPress.
+// Runs through the day on GitHub (.github/workflows/wordpress-articles.yml). It only reads from WordPress.
 //
 // - Articles published after "since" in tools/wordpress.json are copied, pictures included.
 //   Older ones are left alone: the 34 Stroud articles were brought over by hand in December 2026.
@@ -348,16 +348,27 @@ async function main() {
     if (process.env.MESSAGE_FILE) fs.writeFileSync(process.env.MESSAGE_FILE, (done.length === 1 ? done[0] : `Update ${done.length} articles from WordPress\n\n${done.join("\n")}`) + "\n");
   }
   console.log(done.join("\n") || `Nothing new in WordPress (${list.length} published since ${since.slice(0, 10)}).`);
-  if (failed) process.exitCode = 1;
+  if (failed) await fail();
+}
+
+// GitHub emails about every failed run, and these run many times a day. So only the first failure
+// of the day counts as one, along with any run started by hand.
+async function fail() {
+  const { GITHUB_EVENT_NAME: event, GITHUB_API_URL: api, GITHUB_REPOSITORY: repo, GH_TOKEN: token } = process.env;
+  if (event === "schedule") {
+    const today = new Date().toISOString().slice(0, 10);
+    const url = `${api}/repos/${repo}/actions/workflows/wordpress-articles.yml/runs?status=failure&created=%3E%3D${today}&per_page=1`;
+    const runs = await fetch(url, { headers: { Authorization: `Bearer ${token}` } }).then((r) => r.json()).catch(() => ({}));
+    if (runs.total_count > 0) return console.log("Already reported today, so this run isn't marked as failed.");
+  }
+  process.exitCode = 1;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch((e) => {
-    if (!(e instanceof Unreachable)) throw e;
-    // WordPress being down for an hour isn't worth an email from GitHub. The 8am run and
-    // runs started by hand do report it, so a lasting problem gets noticed within a day.
-    const quiet = process.env.GITHUB_EVENT_NAME === "schedule" && new Date().getUTCHours() !== 8;
-    note(quiet ? "warning" : "error", `Could not read WordPress: ${e.message}`);
-    process.exitCode = quiet ? 0 : 1;
-  });
+  const unreachable = (e) => { if (!(e instanceof Unreachable)) throw e; return e; };
+  const wait = Number(process.env.RETRY_SECONDS ?? 60) * 1000;
+  main()
+    // One more try after a minute, in case it was a brief hiccup.
+    .catch((e) => unreachable(e) && new Promise((ok) => setTimeout(ok, wait)).then(main))
+    .catch((e) => { note("error", `Could not read WordPress: ${unreachable(e).message}`); return fail(); });
 }
